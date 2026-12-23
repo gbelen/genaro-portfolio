@@ -314,6 +314,11 @@ a {
 	padding: clamp(56px, 8vw, 112px) var(--genaro-gutter);
 }
 
+/* Doubled class: the colors of two sections touch, with no white line between. */
+.genaro-section.genaro-section {
+	margin-block: 0;
+}
+
 /* Doubled class: wins over the block gap that WordPress adds between blocks. */
 .genaro-section.genaro-section > * {
 	margin-block: clamp(48px, 6vw, 80px) 0;

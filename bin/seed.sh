@@ -5,7 +5,7 @@
 #
 # Usage:
 #   bin/seed.sh           Creates what is missing. Never touches existing content.
-#   bin/seed.sh --force   Also overwrites the Home page and the projects with bin/content/.
+#   bin/seed.sh --force   Also overwrites the Home page, the search texts and the projects with bin/content/.
 #
 # WP_ENV_CONTAINER=tests-cli runs it on the second WordPress of wp-env (for tests).
 
@@ -17,18 +17,33 @@ force="${1:-}"
 
 wp() { npx wp-env run "$container" wp "$@"; }
 
+# Texts that search engines and social networks show. Written in the admin after this:
+# Settings > General, and the excerpt and featured image of the Home page.
+search_texts() {
+	wp option update blogname "Genaro Heredia Belen" < /dev/null
+	wp option update blogdescription "Full-stack developer and product builder" < /dev/null
+	wp option update genaro_seo_city "Santo Domingo" < /dev/null
+	wp option update genaro_seo_country "DO" < /dev/null
+	printf '%s\n' "https://www.linkedin.com/in/genaroheredia/" "https://github.com/gbelen" | wp option update genaro_seo_profiles
+	printf '%s\n' "WordPress" "WooCommerce" "Laravel" "React" "PHP" "JavaScript" "Web performance" "Technical SEO" | wp option update genaro_seo_topics
+	wp post update "$1" --post_excerpt="Full-stack developer in Santo Domingo. I build WooCommerce stores, websites and my own products with WordPress, Laravel and React. Open to remote roles." < /dev/null
+	if ! wp post meta get "$1" _thumbnail_id > /dev/null 2>&1 < /dev/null; then
+		wp media import wp-content/seed/images/share.png --post_id="$1" --title="Sharing image" --alt="Genaro Heredia Belen, full-stack developer and product builder" --featured_image < /dev/null
+	fi
+}
+
 wp theme activate genaro < /dev/null
-wp option update blogname "Genaro Heredia Belen" < /dev/null
-wp option update blogdescription "Full-stack developer and product builder" < /dev/null
 wp rewrite structure '/%postname%/' < /dev/null
 
 id="$(wp post list --post_type=page --name=home --post_status=any --field=ID 2>/dev/null < /dev/null | tr -d '[:space:]')"
 
 if [ -z "$id" ]; then
 	id="$(wp post create - --post_type=page --post_title=Home --post_name=home --post_status=publish --porcelain 2>/dev/null < bin/content/home.html | tr -d '[:space:]')"
+	search_texts "$id"
 	echo "Home page created (ID $id)."
 elif [ "$force" = "--force" ]; then
 	wp post update "$id" - < bin/content/home.html
+	search_texts "$id"
 	echo "Home page overwritten (ID $id)."
 else
 	echo "Home page already exists (ID $id). Use --force to overwrite it."

@@ -4,6 +4,7 @@ Source code for my portfolio site, **genaro.com.do**. It's a WordPress site buil
 
 - **Block theme** with `theme.json`. Every text on the home page can be edited in the admin.
 - **Two dynamic blocks** (React in the editor, PHP on the page). *Projects* shows my stores, websites, brands and products from a custom post type, in four layouts. *Year bar* draws a job on a timeline that keeps growing until today.
+- **SEO without a big plugin**: description, sharing tags and structured data come from what is written in the admin. The rest (title, sitemap, canonical) is WordPress itself.
 - **One command to rebuild the site**: a WP-CLI script turns an empty WordPress into this one, with its 34 projects and their images.
 - **GitHub Actions** on every push: code standards, a build, and a smoke test on a fresh WordPress.
 
@@ -53,6 +54,7 @@ npm run check       # Smoke test. Another port: npm run check -- http://localhos
 ```
 theme/                        Block theme (mounted as wp-content/themes/genaro)
 plugins/portfolio-projects/   Project post type, its editor panel and the two blocks
+plugins/portfolio-seo/        Description, sharing tags, structured data and hidden user names
 plugins/case-study-block/     Case study post type (pages not published yet)
 bin/seed.sh                   Turns an empty WordPress into this site
 bin/check.sh                  Smoke test

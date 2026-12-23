@@ -30,6 +30,21 @@ check "cards" 13 "$(count 'class="pfp-card[ "]')"
 check "products" 6 "$(count 'class="pfp-tile[ "]')"
 check "career bars" 4 "$(count 'class="pfp-bar"')"
 
+# What search engines and social networks read.
+check "one title, with my name" 1 "$(count '<title>Genaro Heredia Belen [^<]+</title>')"
+check "one description" 1 "$(count '<meta name="description" content="[^"]{50,160}"')"
+check "one canonical address" 1 "$(count '<link rel="canonical"')"
+check "not hidden from search engines" 0 "$(count 'noindex')"
+check "structured data" 1 "$(count '"@type":"Person"')"
+image="$(grep -oE 'property="og:image" content="[^"]+' "$page" | sed 's/.*content="//' || true)"
+check "sharing image opens" "200 image/png" "$(curl -sL -m 30 -o /dev/null -w '%{http_code} %{content_type}' "${image:-$url/no-image}")"
+
+# Nobody should find the name used to log in.
+users="$(curl -sL -m 30 "$url/wp-sitemap.xml" | grep -c 'sitemap-users' || true)"
+check "sitemap without users" 0 "$users"
+check "author pages closed" 404 "$(curl -sL -m 30 -o /dev/null -w '%{http_code}' "$url/?author=1")"
+check "users closed in the REST API" 404 "$(curl -sL -m 30 -o /dev/null -w '%{http_code}' "$url/wp-json/wp/v2/users")"
+
 # Every link to a section must have a section to go to.
 broken=""
 for anchor in $(grep -oE "href=\"($url/)?#[^\"]+\"" "$page" | sed -E 's/.*#([^"]+)"/\1/' | sort -u); do

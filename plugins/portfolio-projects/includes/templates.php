@@ -206,7 +206,15 @@ function genaro_pf_render_wall( $project ) {
 	$url      = genaro_pf_field( $project, 'url' );
 	$details  = genaro_pf_field( $project, 'details' );
 	$stack    = genaro_pf_field( $project, 'stack' );
-	$icon     = wp_get_attachment_image( genaro_pf_field( $project, 'icon' ), 'full', false, array( 'alt' => '' ) );
+	$icon     = wp_get_attachment_image(
+		genaro_pf_field( $project, 'icon' ),
+		'full',
+		false,
+		array(
+			'alt'     => '',
+			'loading' => 'lazy',
+		)
+	);
 
 	if ( ! $icon ) {
 		$icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg>';

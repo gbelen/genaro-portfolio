@@ -30,6 +30,7 @@
 				<element value="genaro"/>
 				<element value="case-study-block"/>
 				<element value="portfolio-projects"/>
+				<element value="portfolio-seo"/>
 			</property>
 		</properties>
 	</rule>
