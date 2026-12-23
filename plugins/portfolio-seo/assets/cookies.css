@@ -1,0 +1,77 @@
+/* The cookie notice: a card in the corner that lets the page be read. */
+.genaro-cookies {
+	background: var(--wp--preset--color--base, #fff);
+	border: 2px solid var(--wp--preset--color--contrast, #201f3d);
+	bottom: 16px;
+	box-sizing: border-box;
+	color: var(--wp--preset--color--contrast, #201f3d);
+	font-size: 16px;
+	inset-inline: 16px;
+	line-height: 1.5;
+	margin-inline-start: auto;
+	max-width: 420px;
+	padding: 20px;
+	position: fixed;
+	z-index: 20;
+}
+
+.genaro-cookies[hidden] {
+	display: none;
+}
+
+.genaro-cookies p {
+	margin: 0;
+}
+
+.genaro-cookies__buttons {
+	display: grid;
+	gap: 10px;
+	grid-template-columns: 1fr 1fr;
+	margin-top: 16px;
+}
+
+/* Both answers look the same: neither is pushed. */
+.genaro-cookies button {
+	background: var(--wp--preset--color--contrast, #201f3d);
+	border: 0;
+	color: var(--wp--preset--color--base, #fff);
+	cursor: pointer;
+	font: inherit;
+	font-weight: 700;
+	min-height: 44px;
+	padding: 8px 14px;
+}
+
+.genaro-cookies button:hover {
+	background: var(--wp--preset--color--primary, #2b3a96);
+}
+
+.genaro-cookies button:focus-visible,
+.genaro-cookies-open:focus-visible {
+	outline: 3px solid var(--wp--preset--color--primary, #2b3a96);
+	outline-offset: 3px;
+}
+
+.genaro-cookies-open {
+	background: none;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	display: block;
+	font: inherit;
+	font-size: 16px;
+	margin-top: 32px;
+	min-height: 44px;
+	padding: 0;
+	text-align: start;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+	width: 100%;
+}
+
+@media print {
+
+	.genaro-cookies {
+		display: none;
+	}
+}

@@ -126,7 +126,10 @@ function genaro_cv_redirect() {
 	}
 	global $wp;
 	if ( 'cv' === $wp->request ) {
-		wp_safe_redirect( get_theme_file_uri( 'assets/files/Genaro-Heredia-Belen-CV.pdf' ), 302, 'Genaro theme' );
+		$file = 'assets/files/Genaro-Heredia-Belen-CV.pdf';
+		// The version changes with the file, so Cloudflare and browsers never serve an old one.
+		$version = substr( (string) md5_file( get_theme_file_path( $file ) ), 0, 8 );
+		wp_safe_redirect( add_query_arg( 'v', $version, get_theme_file_uri( $file ) ), 302, 'Genaro theme' );
 		exit;
 	}
 }

@@ -25,6 +25,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/privacy.php';
+require_once __DIR__ . '/includes/analytics.php';
 
 /**
  * Pages get an excerpt, which is their description in search results.
