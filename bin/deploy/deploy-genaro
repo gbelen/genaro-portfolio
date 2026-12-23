@@ -7,6 +7,7 @@
 # touched. If the site does not answer well afterwards, the previous version comes back.
 
 set -euo pipefail
+cd / # The user of the site cannot read the folder of the user that connects.
 
 site="${SITE:-/var/www/genarocom}"
 domain="${DOMAIN:-genaro.com.do}"
