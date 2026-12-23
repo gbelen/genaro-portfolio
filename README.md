@@ -29,7 +29,7 @@ npm run env:start
 npm run seed
 ```
 
-`npm run seed` creates what is missing and never touches content you already have. Add `-- --force` to overwrite the home page and the projects.
+`npm run seed` creates what is missing and never touches content you already have. Add `-- --force` to overwrite the home page, the projects and the case studies.
 
 The site runs at <http://localhost:8888> (admin at `/wp-admin`). To stop it:
 
@@ -55,10 +55,10 @@ npm run check       # Smoke test. Another port: npm run check -- http://localhos
 theme/                        Block theme (mounted as wp-content/themes/genaro)
 plugins/portfolio-projects/   Project post type, its editor panel and the two blocks
 plugins/portfolio-seo/        Description, sharing tags, structured data and hidden user names
-plugins/case-study-block/     Case study post type (pages not published yet)
+plugins/case-study-block/     Case study post type
 bin/seed.sh                   Turns an empty WordPress into this site
 bin/check.sh                  Smoke test
-bin/content/                  Starting content: home page, projects and images
+bin/content/                  Starting content: home page, projects, case studies and images
 .github/workflows/ci.yml      Checks that run on every push
 .wp-env.json                  Local environment
 ```

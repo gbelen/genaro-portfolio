@@ -231,6 +231,17 @@ function genaro_pf_render_wall( $project ) {
 		);
 	}
 
+	// A published case study with the same slug gets its link here.
+	$case = post_type_exists( 'case_study' ) ? get_page_by_path( $project->post_name, OBJECT, 'case_study' ) : null;
+	if ( $case && 'publish' === $case->post_status ) {
+		$link .= sprintf(
+			'<a class="pfp-tile__link" href="%1$s">%2$s</a>',
+			esc_url( get_permalink( $case ) ),
+			/* translators: %s: name of the product. */
+			esc_html( sprintf( __( 'Read the %s case study', 'portfolio-projects' ), get_the_title( $project ) ) )
+		);
+	}
+
 	$picture = get_the_post_thumbnail(
 		$project,
 		'full',

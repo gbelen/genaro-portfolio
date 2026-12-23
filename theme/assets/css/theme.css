@@ -391,7 +391,7 @@ a {
 	margin-block: 0;
 }
 
-.genaro-step h4 {
+.genaro-step :is(h3, h4) {
 	font-size: 1.125rem;
 	letter-spacing: 0;
 	line-height: 1.25;
@@ -412,7 +412,7 @@ a {
 		padding-block: 16px 0;
 	}
 
-	.genaro-step h4 {
+	.genaro-step :is(h3, h4) {
 		font-size: 1.3125rem;
 	}
 }
@@ -638,6 +638,80 @@ a {
 
 	.genaro-core {
 		grid-template-columns: 1fr 1fr;
+	}
+}
+
+/* ---------- Case studies ---------- */
+
+.genaro-section.genaro-section > .wp-block-post-excerpt {
+	margin-top: 24px;
+	max-width: 46ch;
+}
+
+.wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+.genaro-case-head h1 {
+	font-size: clamp(2.25rem, 5.4vw, 4.5rem);
+	max-width: 18ch;
+}
+
+/* Reading text: closer together than the sections of the home page. */
+.genaro-case.genaro-case.genaro-case > * {
+	margin-block: 20px 0;
+}
+
+.genaro-case.genaro-case.genaro-case > :first-child {
+	margin-top: 0;
+}
+
+.genaro-case.genaro-case.genaro-case > h2 {
+	font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+	margin-top: clamp(48px, 6vw, 80px);
+}
+
+.genaro-case.genaro-case.genaro-case > :is(figure, .genaro-steps, .wp-block-code) {
+	margin-top: 32px;
+}
+
+.genaro-case li + li {
+	margin-top: 10px;
+}
+
+/* Doubled class: wins over the side padding that WordPress adds here. */
+.genaro-case.genaro-case {
+	padding-inline: var(--genaro-gutter);
+}
+
+.genaro-case .wp-block-code {
+	padding: 20px 24px;
+	overflow-x: auto;
+}
+
+.genaro-facts {
+	display: grid;
+	gap: 20px 40px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+.genaro-facts.genaro-facts p {
+	margin: 0;
+}
+
+.genaro-facts strong {
+	display: block;
+}
+
+.genaro-case-list {
+	list-style: none;
+	padding: 0;
+}
+
+@media (min-width: 1000px) {
+
+	.genaro-steps.genaro-steps--four {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 }
 

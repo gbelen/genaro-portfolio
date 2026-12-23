@@ -1,0 +1,150 @@
+<!-- wp:group {"align":"wide","className":"genaro-facts","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide genaro-facts"><!-- wp:paragraph -->
+<p><strong>My role</strong> Design, development and sales</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Built with</strong> PHP, JavaScript, WooCommerce, Freemius</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Used by</strong> 4 merchants</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Website</strong> <a href="https://mioconnect.com.do">mioconnect.com.do</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+{{image}}
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The problem</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>MIO is a payment gateway in the Dominican Republic. MIO Connect lets a WooCommerce store take card payments through it. The customer pays on MIO's checkout, so card details never touch the store.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sending someone to a payment page is the easy part. The hard part is knowing what happened there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>While testing, I made small real purchases and logged every response from the gateway. Sometimes the card was charged, but the order stayed unpaid. One cause was 3D Secure: the bank asked for a verification, the payment went through, and the confirmation never reached WordPress.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WooCommerce then made it worse. It cancels unpaid orders after a while to release their stock, 60 minutes by default. The customer had paid, and the store was canceling the order.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The decision: ask the gateway</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>I could have fixed that one missing message. But any message can get lost: people close the browser and connections fail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>So the plugin never trusts a message on its own. A message only means "go and check". The plugin then asks MIO for the real status of the payment, and there are four moments when it does that:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"genaro-steps genaro-steps--four","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide genaro-steps genaro-steps--four"><!-- wp:group {"className":"genaro-step","layout":{"type":"default"}} -->
+<div class="wp-block-group genaro-step"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Return</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>The customer comes back to the store after paying.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"genaro-step","layout":{"type":"default"}} -->
+<div class="wp-block-group genaro-step"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Webhook</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>MIO calls a signed address made for that order.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"genaro-step","layout":{"type":"default"}} -->
+<div class="wp-block-group genaro-step"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Every 5 minutes</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A scheduled task checks recent orders that are still pending.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"genaro-step","layout":{"type":"default"}} -->
+<div class="wp-block-group genaro-step"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Before canceling</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>WooCommerce is about to cancel the order, so the plugin checks one last time.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph -->
+<p>All four use the same function, so there is only one place that decides if an order is paid. This is the last check, simplified:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>add_filter( 'woocommerce_cancel_unpaid_order', function ( $cancel, $order ) {
+	if ( ! $cancel || 'mio_payment' !== $order-&gt;get_payment_method() ) {
+		return $cancel;
+	}
+
+	// Ask the gateway one last time. Paid? Then don't cancel.
+	return verify_order_status( $order ) === true ? false : $cancel;
+}, 10, 2 );</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The details that matter with money</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>The amount has to match.</strong> If the charge or the currency differs from the order, the order goes on hold for a person to review.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Two checks at once are normal.</strong> The webhook and the customer often arrive together. A short lock per order, and a check for orders already paid, prevent repeated emails and stock changes.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>A declined card isn't the end.</strong> People try again with another card. The plugin reads every attempt and accepts the order if one was approved.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Every payment leaves a trace.</strong> The order notes say which of the four ways confirmed it, which makes support much easier.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">The result</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>MIO Connect is a commercial product, sold with yearly licenses through Freemius, and 4 merchants use it. It works with the WooCommerce Blocks checkout, High-Performance Order Storage (HPOS) and 3D Secure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>I don't collect order or customer data from those stores, so I have no sales figures to show here.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What I learned</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A payment confirmation can arrive late, twice or never. The code has to give the right answer in all three cases. I now design every integration that way: one source of truth, several chances to check it, and no harm if the same news arrives again.</p>
+<!-- /wp:paragraph -->

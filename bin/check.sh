@@ -30,6 +30,9 @@ check "cards" 13 "$(count 'class="pfp-card[ "]')"
 check "products" 6 "$(count 'class="pfp-tile[ "]')"
 check "career bars" 4 "$(count 'class="pfp-bar"')"
 
+check "case study linked from its product" 1 "$(count 'href="[^"]*/work/mio-connect/"')"
+check "case study opens" 200 "$(curl -sL -m 30 -o /dev/null -w '%{http_code}' "$url/work/mio-connect/")"
+
 # What search engines and social networks read.
 check "one title, with my name" 1 "$(count '<title>Genaro Heredia Belen [^<]+</title>')"
 check "one description" 1 "$(count '<meta name="description" content="[^"]{50,160}"')"

@@ -1,0 +1,7 @@
+[
+	{
+		"slug": "mio-connect",
+		"title": "MIO Connect: making sure a paid order counts as paid",
+		"excerpt": "How I built a WooCommerce payment plugin that checks every card payment in four ways, so paid orders don’t get canceled by mistake."
+	}
+]

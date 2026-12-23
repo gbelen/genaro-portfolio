@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 #
-# Turns an empty WordPress into this site: theme, permalinks, Home page and projects.
+# Turns an empty WordPress into this site: theme, permalinks, Home page, projects and case studies.
 # From then on, the content is edited in the admin, not here.
 #
 # Usage:
 #   bin/seed.sh           Creates what is missing. Never touches existing content.
-#   bin/seed.sh --force   Also overwrites the Home page, the search texts and the projects with bin/content/.
+#   bin/seed.sh --force   Also overwrites the Home page, the search texts, the projects
+#                         and the case studies with bin/content/.
 #
 # WP_ENV_CONTAINER=tests-cli runs it on the second WordPress of wp-env (for tests).
 
@@ -52,8 +53,10 @@ fi
 wp option update show_on_front page < /dev/null
 wp option update page_on_front "$id" < /dev/null
 
-if [ "$force" = "--force" ]; then
-	wp eval-file wp-content/seed/projects.php force < /dev/null
-else
-	wp eval-file wp-content/seed/projects.php < /dev/null
-fi
+for file in projects case-studies; do
+	if [ "$force" = "--force" ]; then
+		wp eval-file "wp-content/seed/$file.php" force < /dev/null
+	else
+		wp eval-file "wp-content/seed/$file.php" < /dev/null
+	fi
+done
