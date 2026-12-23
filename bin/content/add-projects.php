@@ -85,21 +85,57 @@ if ( $genaro_new ) {
 	require __DIR__ . '/translations.php';
 }
 
-// Grupo Universal has its own card now. Only if the text is still the original one.
+// Corrections to texts already published: the old ones and the new one. Each is replaced only if
+// nobody has edited it in the admin.
 $genaro_texts = array(
-	'seguros-universal'    => array( 'Websites for the insurer and its group, including Grupo Universal and AFI Universal.', 'Websites for the insurer and its group, including AFI Universal.' ),
-	'seguros-universal-es' => array( 'Webs de la aseguradora y su grupo, incluidos Grupo Universal y AFI Universal.', 'Webs de la aseguradora y su grupo, incluida AFI Universal.' ),
+	'seguros-universal'    => array(
+		'old' => array(
+			'Websites for the insurer and its group, including Grupo Universal and AFI Universal.',
+			'Websites for the insurer and its group, including AFI Universal.',
+		),
+		'new' => 'Sites of the insurer and its group, including AFI Universal. I built the front end in HTML and CSS.',
+	),
+	'seguros-universal-es' => array(
+		'old' => array(
+			'Webs de la aseguradora y su grupo, incluidos Grupo Universal y AFI Universal.',
+			'Webs de la aseguradora y su grupo, incluida AFI Universal.',
+		),
+		'new' => 'Webs de la aseguradora y su grupo, incluida AFI Universal. Hice la maquetación en HTML y CSS.',
+	),
 );
 foreach ( $genaro_texts as $genaro_slug => $genaro_text ) {
 	$genaro_post = get_page_by_path( $genaro_slug, OBJECT, 'project' );
-	if ( $genaro_post && $genaro_post->post_excerpt === $genaro_text[0] ) {
+	if ( $genaro_post && in_array( $genaro_post->post_excerpt, $genaro_text['old'], true ) ) {
 		wp_update_post(
-			array(
-				'ID'           => $genaro_post->ID,
-				'post_excerpt' => $genaro_text[1],
+			wp_slash(
+				array(
+					'ID'           => $genaro_post->ID,
+					'post_excerpt' => $genaro_text['new'],
+				)
 			)
 		);
 		echo 'Text updated: ', esc_html( $genaro_slug ), "\n";
+	}
+}
+
+// The same, for one line of each home page.
+kses_remove_filters(); // The content comes from this repository, not from a visitor.
+$genaro_lines = array(
+	'en' => array( '<li>Websites for Seguros Universal and its group, and for UNIBE.</li>', '<li>The UNIBE website, and the HTML and CSS of the Seguros Universal group sites.</li>' ),
+	'es' => array( '<li>Webs para Seguros Universal y su grupo, y para UNIBE.</li>', '<li>La web de UNIBE, y la maquetación en HTML y CSS de las webs del grupo Seguros Universal.</li>' ),
+);
+foreach ( $genaro_lines as $genaro_lang => $genaro_line ) {
+	$genaro_post = get_post( (int) pll_get_post( (int) get_option( 'page_on_front' ), $genaro_lang ) );
+	if ( $genaro_post && 1 === substr_count( $genaro_post->post_content, $genaro_line[0] ) ) {
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $genaro_post->ID,
+					'post_content' => str_replace( $genaro_line[0], $genaro_line[1], $genaro_post->post_content ),
+				)
+			)
+		);
+		echo 'Text updated: home page (', esc_html( $genaro_lang ), ")\n";
 	}
 }
 echo "DONE\n";
