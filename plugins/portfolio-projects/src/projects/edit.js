@@ -15,7 +15,7 @@ const LAYOUTS = [
 	{ value: 'wall', label: __( 'Product wall', 'portfolio-projects' ) },
 ];
 
-export default function Edit( { attributes, setAttributes, name } ) {
+export default function Edit( { attributes, setAttributes, name, context } ) {
 	const { projectType, layout } = attributes;
 
 	const types = useSelect(
@@ -71,6 +71,8 @@ export default function Edit( { attributes, setAttributes, name } ) {
 						block={ name }
 						attributes={ attributes }
 						skipBlockSupportAttributes
+						// The server shows the language of this page.
+						urlQueryArgs={ { post_id: context.postId } }
 					/>
 				</Disabled>
 			</div>

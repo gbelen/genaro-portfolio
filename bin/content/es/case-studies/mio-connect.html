@@ -1,0 +1,150 @@
+<!-- wp:group {"align":"wide","className":"genaro-facts","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide genaro-facts"><!-- wp:paragraph -->
+<p><strong>Mi papel</strong> Diseño, desarrollo y ventas</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Hecho con</strong> PHP, JavaScript, WooCommerce, Freemius</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Lo usan</strong> 4 comercios</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Web</strong> <a href="https://mioconnect.com.do">mioconnect.com.do</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+{{image}}
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">El problema</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>MIO es una pasarela de pago de República Dominicana. MIO Connect permite que una tienda WooCommerce cobre con tarjeta a través de ella. El cliente paga en la página de MIO, así que los datos de la tarjeta nunca pasan por la tienda.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Enviar a alguien a una página de pago es lo fácil. Lo difícil es saber qué pasó allí.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Durante las pruebas hice compras reales pequeñas y registré cada respuesta de la pasarela. A veces la tarjeta se cobraba, pero el pedido seguía sin pagar. Una de las causas era 3D Secure: el banco pedía una verificación, el pago se completaba y la confirmación nunca llegaba a WordPress.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WooCommerce lo empeoraba. Pasado un tiempo, 60 minutos por defecto, cancela los pedidos sin pagar para liberar el inventario. El cliente había pagado y la tienda le cancelaba el pedido.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">La decisión: preguntarle a la pasarela</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Pude haber arreglado solo ese aviso perdido. Pero cualquier aviso se puede perder: la gente cierra el navegador y las conexiones fallan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Por eso el plugin nunca se fía de un aviso por sí solo. Un aviso solo significa «ve a comprobarlo». Entonces le pregunta a MIO el estado real del pago, y lo hace en cuatro momentos:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"align":"wide","className":"genaro-steps genaro-steps--four","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide genaro-steps genaro-steps--four"><!-- wp:group {"className":"genaro-step","layout":{"type":"default"}} -->
+<div class="wp-block-group genaro-step"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Regreso</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>El cliente vuelve a la tienda después de pagar.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"genaro-step","layout":{"type":"default"}} -->
+<div class="wp-block-group genaro-step"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Webhook</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>MIO avisa a una dirección firmada, única para ese pedido.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"genaro-step","layout":{"type":"default"}} -->
+<div class="wp-block-group genaro-step"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Cada 5 minutos</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Una tarea programada revisa los pedidos recientes que siguen pendientes.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"genaro-step","layout":{"type":"default"}} -->
+<div class="wp-block-group genaro-step"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Antes de cancelar</h3>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>WooCommerce va a cancelar el pedido, así que el plugin comprueba una última vez.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph -->
+<p>Los cuatro usan la misma función, así que un solo lugar decide si un pedido está pagado. Esta es la última comprobación, simplificada:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>add_filter( 'woocommerce_cancel_unpaid_order', function ( $cancel, $order ) {
+	if ( ! $cancel || 'mio_payment' !== $order-&gt;get_payment_method() ) {
+		return $cancel;
+	}
+
+	// Preguntar una última vez a la pasarela. ¿Pagado? No se cancela.
+	return verify_order_status( $order ) === true ? false : $cancel;
+}, 10, 2 );</code></pre>
+<!-- /wp:code -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Los detalles que importan cuando hay dinero</h2>
+<!-- /wp:heading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>El monto tiene que coincidir.</strong> Si el cobro o la moneda no son los del pedido, queda en espera para que lo revise una persona.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Dos comprobaciones a la vez son normales.</strong> El webhook y el cliente suelen llegar juntos. Un bloqueo breve por pedido, y comprobar si ya está pagado, evitan correos y cambios de inventario repetidos.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Una tarjeta rechazada no es el final.</strong> La gente prueba con otra. El plugin lee todos los intentos y acepta el pedido si uno fue aprobado.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Cada pago deja rastro.</strong> Las notas del pedido dicen cuál de las cuatro formas lo confirmó, y eso facilita mucho el soporte.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">El resultado</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>MIO Connect es un producto comercial que se vende con licencias anuales a través de Freemius, y lo usan 4 comercios. Funciona con el checkout de bloques de WooCommerce, con High-Performance Order Storage (HPOS) y con 3D Secure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>No recopilo datos de pedidos ni de clientes de esas tiendas, así que no tengo cifras de ventas que mostrar aquí.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Lo que aprendí</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>La confirmación de un pago puede llegar tarde, dos veces o nunca. El código tiene que responder bien en los tres casos. Ahora diseño así todas mis integraciones: una sola fuente de verdad, varias ocasiones para consultarla y ningún daño si la misma noticia llega otra vez.</p>
+<!-- /wp:paragraph -->

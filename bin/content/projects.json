@@ -150,7 +150,7 @@
 		"text": "Corporate website for personal, business and premier banking, with daily exchange rates, on desktop and mobile. The bank later merged into Scotiabank.",
 		"image": "progreso.jpg",
 		"alt": "Banco del Progreso home page on desktop, with promotions, exchange rates and shortcuts to products",
-		"caption": "Banco del Progreso, 2020",
+		"details": "Screenshot from 2020",
 		"mobile_image": "progreso-mobile.jpg",
 		"mobile_alt": "The same home page on a phone"
 	},
@@ -162,7 +162,7 @@
 		"text": "Website of Universidad Iberoamericana, in Santo Domingo, with its schools, degree programs, admissions, news and events. It has since been redesigned.",
 		"image": "unibe.jpg",
 		"alt": "UNIBE home page, with its main menus and a banner for graduate admissions",
-		"caption": "UNIBE, January 2025"
+		"details": "Screenshot from January 2025"
 	},
 	{
 		"name": "Seguros Universal",

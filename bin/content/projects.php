@@ -101,7 +101,7 @@ foreach ( $genaro_projects as $genaro_index => $genaro_item ) {
 	}
 
 	$genaro_meta = array( 'project_layout' => $genaro_item['layout'] );
-	foreach ( array( 'url', 'link_text', 'details', 'stack', 'caption' ) as $genaro_key ) {
+	foreach ( array( 'url', 'link_text', 'details', 'stack' ) as $genaro_key ) {
 		$genaro_meta[ "project_$genaro_key" ] = $genaro_item[ $genaro_key ] ?? '';
 	}
 	$genaro_meta['project_icon']         = isset( $genaro_item['icon'] ) ? $genaro_image( $genaro_item['icon'] ) : 0;

@@ -41,11 +41,6 @@ const TEXT_FIELDS = [
 		label: __( 'Technologies', 'portfolio-projects' ),
 		help: __( 'Only shown in the product wall.', 'portfolio-projects' ),
 	},
-	{
-		key: 'project_caption',
-		label: __( 'Text above the screenshot', 'portfolio-projects' ),
-		help: __( 'Empty: the domain of the link.', 'portfolio-projects' ),
-	},
 ];
 
 function ImageField( { label, value, onChange } ) {

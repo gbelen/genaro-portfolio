@@ -1,0 +1,145 @@
+{
+	"language": {
+		"name": "Español",
+		"slug": "es",
+		"locale": "es_DO",
+		"flag": "do"
+	},
+	"tagline": "Desarrollador full-stack y creador de productos",
+	"home": {
+		"title": "Inicio",
+		"slug": "inicio",
+		"excerpt": "Desarrollador full-stack en Santo Domingo. Creo tiendas WooCommerce, páginas web y sistemas a la medida, y hago más rápida y segura la web que ya tienes.",
+		"image": "share-es.png",
+		"alt": "Genaro Heredia Belen, desarrollador full-stack y creador de productos"
+	},
+	"partners": {
+		"As GHB Digital Lab": "Como GHB Digital Lab",
+		"Made independently": "Hecho por mi cuenta",
+		"With Berrywhale": "Con Berrywhale",
+		"With Grupo Peña Defilló": "Con Grupo Peña Defilló",
+		"With Ogilvy": "Con Ogilvy",
+		"With Pauermedia": "Con Pauermedia"
+	},
+	"case_studies": [
+		{
+			"original": "mio-connect",
+			"slug": "mio-connect-pagos-woocommerce",
+			"title": "MIO Connect: que un pedido pagado cuente como pagado",
+			"excerpt": "Cómo creé un plugin de pagos para WooCommerce que confirma cada cobro de cuatro formas, para que no se cancelen por error pedidos ya pagados."
+		}
+	],
+	"projects": [
+		{
+			"name": "PAUER",
+			"text": "Jabones naturales y geles de baño hechos a mano en República Dominicana, con envíos a todo el país.",
+			"details": "WooCommerce con tema a la medida, en español e inglés"
+		},
+		{
+			"name": "Ockap Caviar",
+			"text": "Restaurante y tienda de caviar en Miami. Latas por peso, filtros por precio y reserva de mesas. WooCommerce."
+		},
+		{
+			"name": "Muse 3 Farm",
+			"text": "Granja familiar de Luisiana que vende carne, huevos y vegetales en línea, y organiza visitas. WooCommerce."
+		},
+		{
+			"name": "Discover Puerto Plata",
+			"text": "El portal turístico de la costa norte dominicana, con lugares, alojamientos, gastronomía y eventos.",
+			"details": "Tema de WordPress a la medida, en español e inglés"
+		},
+		{
+			"name": "Fondesa",
+			"text": "Créditos para estudiar dentro o fuera del país. Desarrollé la web y subí su puntuación en PageSpeed de 70 a 95.",
+			"details": "Tema de WordPress a la medida"
+		},
+		{
+			"name": "OyeRD",
+			"text": "Directorio con buscador de negocios y profesionales dominicanos en todo el mundo."
+		},
+		{
+			"name": "Go Samaná",
+			"text": "Guía oficial del destino en español, inglés y francés."
+		},
+		{
+			"name": "Seminuevos Viamar",
+			"text": "Buscador de autos usados con filtros y calculadora de préstamos."
+		},
+		{
+			"name": "Mazda Dominicana",
+			"text": "Catálogo de modelos, solicitud de cotización y reserva de pruebas de manejo."
+		},
+		{
+			"name": "DRR Law",
+			"text": "Web de una firma de abogados, con áreas de práctica, equipo y publicaciones."
+		},
+		{
+			"name": "Dos Calles",
+			"text": "Galería de arte, con sus espacios, eventos y programas."
+		},
+		{
+			"name": "Lexco",
+			"text": "Empresa de ingeniería y construcción, con sus servicios y proyectos."
+		},
+		{
+			"name": "Inprotec",
+			"text": "Empresa de ingeniería en seguridad, automatización de edificios y protección contra incendios."
+		},
+		{
+			"name": "Magna Ingredients",
+			"text": "Proveedor de ingredientes alimentarios en Países Bajos. Inglés, francés y español."
+		},
+		{
+			"name": "Banco del Progreso",
+			"text": "Web corporativa de banca personal, empresarial y premier, con tasas de cambio del día, para computadora y móvil. Después el banco se fusionó con Scotiabank.",
+			"details": "Captura de 2020"
+		},
+		{
+			"name": "UNIBE",
+			"text": "Web de la Universidad Iberoamericana, en Santo Domingo, con sus escuelas, carreras, admisiones, noticias y eventos. Desde entonces la rediseñaron.",
+			"details": "Captura de enero de 2025"
+		},
+		{
+			"name": "Seguros Universal",
+			"text": "Webs de la aseguradora y su grupo, incluidos Grupo Universal y AFI Universal."
+		},
+		{
+			"name": "APAP",
+			"text": "Landing pages de la campaña Cero de Oro durante varios años, y otras dentro de la web de APAP."
+		},
+		{
+			"name": "ProntoShop",
+			"text": "Los pequeños negocios comparten su catálogo y manejan pedidos, pagos y entregas desde un solo lugar.",
+			"details": "Plataforma de ventas por WhatsApp",
+			"link_text": "Visitar prontoshop.do"
+		},
+		{
+			"name": "MIO Connect",
+			"text": "Pagos con tarjeta y 3D Secure. Confirma cada pago de cuatro formas para que no se pierdan pedidos pagados. Se vende con licencia y lo usan 4 comercios.",
+			"details": "Plugin de pagos para WooCommerce"
+		},
+		{
+			"name": "AuraSoft",
+			"text": "Citas, expedientes de pacientes, caja y facturación electrónica dominicana (e-CF) en un solo sistema.",
+			"details": "Software para clínicas dentales"
+		},
+		{
+			"name": "Maintenance Web Report",
+			"text": "Registra los trabajos de mantenimiento y los convierte en un PDF con tu marca, conectado con mi portal de clientes.",
+			"details": "Plugin de WordPress",
+			"link_text": "Ver en WordPress.org",
+			"content": "<!-- wp:group {\"className\":\"genaro-report\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group genaro-report\"><!-- wp:paragraph -->\n<p><strong>Reporte de ejemplo</strong></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Plugins actualizados <strong>Listo</strong></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Respaldo comprobado <strong>Listo</strong></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Versión de PHP <em>Por actualizar</em></li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
+		},
+		{
+			"name": "Readinbio",
+			"text": "Enlaces, tienda y blog en una sola página, con productos de afiliados de Amazon sincronizados.",
+			"details": "Páginas de enlaces para creadores"
+		},
+		{
+			"name": "WooCommerce MCP server",
+			"text": "Permite que asistentes como Claude respondan preguntas sobre una tienda. Solo lee, así que no puede cambiar nada.",
+			"details": "Herramienta para asistentes de IA",
+			"content": "<!-- wp:group {\"className\":\"genaro-tools\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group genaro-tools\"><!-- wp:paragraph -->\n<p><strong>Sus tres herramientas</strong></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><code>ventas_hoy</code> Ventas, pedidos y ticket promedio de un día</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>buscar_pedido</code> Encuentra un pedido por número, nombre, correo o teléfono</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>pedidos_pendientes</code> Qué enviar o confirmar, del más antiguo al más nuevo</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
+		}
+	]
+}

@@ -20,7 +20,12 @@
 			"default": "card"
 		}
 	},
+	"usesContext": [ "postId" ],
 	"supports": {
+		"color": {
+			"background": false,
+			"text": true
+		},
 		"align": [ "wide", "full" ],
 		"anchor": true,
 		"html": false

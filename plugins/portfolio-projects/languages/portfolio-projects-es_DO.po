@@ -1,0 +1,19 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: portfolio-projects\n"
+"Language: es_DO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Visit %s"
+msgstr "Visitar %s"
+
+msgid "Visit website"
+msgstr "Visitar la web"
+
+msgid "Read the %s case study"
+msgstr "Leer el caso de %s"
+
+msgid "Now"
+msgstr "Hoy"

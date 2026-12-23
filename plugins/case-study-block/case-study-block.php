@@ -10,6 +10,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       case-study-block
+ * Domain Path:       /languages
  *
  * @package CaseStudyBlock
  */
@@ -54,6 +55,14 @@ function genaro_cs_register_post_type() {
 	);
 }
 add_action( 'init', 'genaro_cs_register_post_type' );
+
+/**
+ * Loads the translated labels before the post type uses them.
+ */
+function genaro_cs_load_texts() {
+	load_plugin_textdomain( 'case-study-block', false, 'case-study-block/languages' );
+}
+add_action( 'init', 'genaro_cs_load_texts', 1 );
 
 /**
  * Registers the summary fields as post meta, exposed in the REST API so the block editor can edit them.

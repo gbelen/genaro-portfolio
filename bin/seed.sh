@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
-# Turns an empty WordPress into this site: theme, permalinks, Home page, projects and case studies.
+# Turns an empty WordPress into this site: theme, permalinks, Home page, projects, case studies
+# and their Spanish versions.
 # From then on, the content is edited in the admin, not here.
 #
 # Usage:
@@ -33,10 +34,18 @@ search_texts() {
 	fi
 }
 
+# For 30 seconds after its activation, Polylang opens a setup assistant. That stops the next
+# admin command without an error, so the assistant goes first.
+wp transient delete pll_activation_redirect < /dev/null || true
+
 wp theme activate genaro < /dev/null
+if [ "$(wp option get stylesheet 2> /dev/null < /dev/null | tr -d '[:space:]')" != "genaro" ]; then
+	echo "The theme could not be activated." >&2
+	exit 1
+fi
 wp rewrite structure '/%postname%/' < /dev/null
 
-id="$(wp post list --post_type=page --name=home --post_status=any --field=ID 2>/dev/null < /dev/null | tr -d '[:space:]')"
+id="$(wp post list --post_type=page --name=home --post_status=any --lang=en --field=ID 2>/dev/null < /dev/null | tr -d '[:space:]')"
 
 if [ -z "$id" ]; then
 	id="$(wp post create - --post_type=page --post_title=Home --post_name=home --post_status=publish --porcelain 2>/dev/null < bin/content/home.html | tr -d '[:space:]')"
@@ -60,3 +69,11 @@ for file in projects case-studies; do
 		wp eval-file "wp-content/seed/$file.php" < /dev/null
 	fi
 done
+
+# Spanish. The first step only sets up the languages; the second one needs them running.
+wp eval-file wp-content/seed/languages.php < /dev/null
+if [ "$force" = "--force" ]; then
+	wp eval-file wp-content/seed/translations.php force < /dev/null
+else
+	wp eval-file wp-content/seed/translations.php < /dev/null
+fi

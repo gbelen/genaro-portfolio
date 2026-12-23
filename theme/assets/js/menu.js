@@ -33,7 +33,7 @@
 		}
 	} );
 	window
-		.matchMedia( '(min-width: 900px)' )
+		.matchMedia( '(min-width: 1024px)' )
 		.addEventListener( 'change', () => setOpen( false ) );
 
 	// Shadow under the bar once the page moves.

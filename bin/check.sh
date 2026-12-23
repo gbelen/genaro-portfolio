@@ -42,6 +42,22 @@ check "structured data" 1 "$(count '"@type":"Person"')"
 image="$(grep -oE 'property="og:image" content="[^"]+' "$page" | sed 's/.*content="//' || true)"
 check "sharing image opens" "200 image/png" "$(curl -sL -m 30 -o /dev/null -w '%{http_code} %{content_type}' "${image:-$url/no-image}")"
 
+# Spanish: the same page at /es/, and each language pointing to the other.
+check "English page declares its language" 1 "$(count '<html lang="en-US"')"
+check "English page points to the Spanish one" 1 "$(count 'href="[^"]*/es/" hreflang="es"')"
+english="$page"
+page="$(mktemp)"
+trap 'rm -f "$english" "$page"' EXIT
+check "Spanish home page responds" 200 "$(curl -sL -m 60 -o "$page" -w '%{http_code}' "$url/es/")"
+check "Spanish page declares its language" 1 "$(count '<html lang="es-DO"')"
+check "Spanish title" 1 "$(count '<title>Genaro Heredia Belen [^<]*Desarrollador[^<]*</title>')"
+check "Spanish page has the same projects" "5 13 6" "$(count 'class="pfp-feature"') $(count 'class="pfp-card[ "]') $(count 'class="pfp-tile[ "]')"
+check "Spanish menu" 1 "$(count '>Tiendas<')"
+check "Spanish contact text" 1 "$(count 'Escríbeme</h2>')"
+check "Spanish case study linked from its product" 1 "$(count 'href="[^"]*/es/work/mio-connect-pagos-woocommerce/"')"
+check "Spanish case study opens" 200 "$(curl -sL -m 30 -o /dev/null -w '%{http_code}' "$url/es/work/mio-connect-pagos-woocommerce/")"
+page="$english"
+
 # Nobody should find the name used to log in.
 users="$(curl -sL -m 30 "$url/wp-sitemap.xml" | grep -c 'sitemap-users' || true)"
 check "sitemap without users" 0 "$users"

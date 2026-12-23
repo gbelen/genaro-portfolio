@@ -10,7 +10,7 @@
 	--genaro-gutter: max(5vw, 1rem, (100% - 1240px) / 2);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
 
 	:root {
 		--genaro-bar: 76px;
@@ -104,8 +104,56 @@ a {
 	text-decoration: underline;
 }
 
+/* The other language. On phones it stays in the bar, next to the menu button. */
+.genaro-header .genaro-language {
+	flex: none;
+	width: auto; /* Polylang asks for the full width. */
+}
+
+.genaro-header .genaro-language ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.genaro-language a {
+	display: block;
+	font-weight: 600;
+	padding-block: 10px;
+	text-decoration: underline;
+}
+
+/* Logo on the left; menu and language together on the right, always in one line. */
+@media (min-width: 1024px) {
+
+	.genaro-header .genaro-menu {
+		flex: none;
+		margin-left: auto;
+	}
+
+	.genaro-menu .wp-block-navigation__container {
+		flex-wrap: nowrap;
+	}
+}
+
+@media (max-width: 1023px) {
+
+	.genaro-header {
+		gap: 14px;
+	}
+
+	.genaro-header .genaro-language {
+		margin-left: auto;
+		order: 1;
+	}
+
+	.genaro-header .genaro-toggle {
+		order: 2;
+	}
+}
+
 /* Phones and tablets: three lines that turn into an X; the menu slides in from the left. */
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
 
 	.genaro-toggle {
 		background: none;
@@ -192,7 +240,7 @@ a {
 	}
 }
 
-@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
 
 	.genaro-toggle,
 	.genaro-toggle span {

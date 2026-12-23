@@ -33,6 +33,47 @@ function genaro_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'genaro_enqueue_assets' );
 
 /**
+ * Loads the texts of the menu in other languages.
+ */
+function genaro_load_texts() {
+	load_theme_textdomain( 'genaro', get_theme_file_path( 'languages' ) );
+}
+add_action( 'after_setup_theme', 'genaro_load_texts' );
+
+/**
+ * Two texts for screen readers that come from WordPress and Polylang.
+ *
+ * Translated here so the site does not depend on their language packs.
+ *
+ * @param string $translation Text WordPress is about to print.
+ * @param string $text        Original in English.
+ * @return string
+ */
+function genaro_screen_reader_texts( $translation, $text ) {
+	if ( $translation !== $text ) {
+		return $translation;
+	}
+	switch ( $text ) {
+		case 'Skip to content':
+			return __( 'Skip to content', 'genaro' );
+		case 'Choose a language':
+			return __( 'Choose a language', 'genaro' );
+	}
+	return $translation;
+}
+add_filter( 'gettext_default', 'genaro_screen_reader_texts', 10, 2 );
+add_filter( 'gettext_polylang', 'genaro_screen_reader_texts', 10, 2 );
+
+/**
+ * Home page address in the language of the visitor.
+ *
+ * @return string
+ */
+function genaro_home_url() {
+	return function_exists( 'pll_home_url' ) ? pll_home_url() : home_url( '/' );
+}
+
+/**
  * Asks for the font early, so the title doesn't wait for the stylesheet to find it.
  *
  * @param array $resources Files the browser should fetch first.

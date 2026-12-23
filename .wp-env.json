@@ -1,7 +1,7 @@
 {
 	"core": null,
 	"phpVersion": "8.3",
-	"plugins": [ "./plugins/case-study-block", "./plugins/portfolio-projects", "./plugins/portfolio-seo" ],
+	"plugins": [ "./plugins/case-study-block", "./plugins/portfolio-projects", "./plugins/portfolio-seo", "https://downloads.wordpress.org/plugin/polylang.3.9.3.zip" ],
 	"mappings": {
 		"wp-content/themes/genaro": "./theme",
 		"wp-content/seed": "./bin/content"

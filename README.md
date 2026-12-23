@@ -4,8 +4,9 @@ Source code for my portfolio site, **genaro.com.do**. It's a WordPress site buil
 
 - **Block theme** with `theme.json`. Every text on the home page can be edited in the admin.
 - **Two dynamic blocks** (React in the editor, PHP on the page). *Projects* shows my stores, websites, brands and products from a custom post type, in four layouts. *Year bar* draws a job on a timeline that keeps growing until today.
+- **English and Spanish** with Polylang. Texts are translated one by one; links, images and sizes are shared, so they are edited once. A project without a translation appears in English.
 - **SEO without a big plugin**: description, sharing tags and structured data come from what is written in the admin. The rest (title, sitemap, canonical) is WordPress itself.
-- **One command to rebuild the site**: a WP-CLI script turns an empty WordPress into this one, with its 34 projects and their images.
+- **One command to rebuild the site**: a WP-CLI script turns an empty WordPress into this one, in both languages, with its 34 projects and their images.
 - **GitHub Actions** on every push: code standards, a build, and a smoke test on a fresh WordPress.
 
 ## Stack
@@ -13,6 +14,7 @@ Source code for my portfolio site, **genaro.com.do**. It's a WordPress site buil
 | Area | Tools |
 | --- | --- |
 | CMS | WordPress, PHP 8.3 |
+| Languages | [Polylang](https://wordpress.org/plugins/polylang/) |
 | Local environment | [`@wordpress/env`](https://www.npmjs.com/package/@wordpress/env) (Docker) |
 | Front end | Block theme, `theme.json`, React blocks, plain CSS and JavaScript |
 | Quality | PHPCS (WordPress Coding Standards, PHPCompatibility), ESLint, Stylelint |
@@ -58,7 +60,7 @@ plugins/portfolio-seo/        Description, sharing tags, structured data and hid
 plugins/case-study-block/     Case study post type
 bin/seed.sh                   Turns an empty WordPress into this site
 bin/check.sh                  Smoke test
-bin/content/                  Starting content: home page, projects, case studies and images
+bin/content/                  Starting content in English, with the Spanish texts in es/
 .github/workflows/ci.yml      Checks that run on every push
 .wp-env.json                  Local environment
 ```

@@ -139,8 +139,9 @@ function genaro_seo_structured_data() {
 		array_filter(
 			array(
 				'@type'              => 'ProfilePage',
-				'@id'                => $home . '#page',
-				'url'                => $home,
+				'@id'                => wp_get_canonical_url( get_queried_object_id() ) . '#page',
+				'url'                => wp_get_canonical_url( get_queried_object_id() ),
+				'inLanguage'         => get_bloginfo( 'language' ),
 				'name'               => html_entity_decode( wp_get_document_title(), ENT_QUOTES, 'UTF-8' ),
 				'isPartOf'           => array( '@id' => $home . '#website' ),
 				'mainEntity'         => array( '@id' => $home . '#person' ),

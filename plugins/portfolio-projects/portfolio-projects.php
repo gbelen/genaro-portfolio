@@ -10,12 +10,14 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       portfolio-projects
+ * Domain Path:       /languages
  *
  * @package PortfolioProjects
  */
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/includes/languages.php';
 require_once __DIR__ . '/includes/templates.php';
 
 /**
@@ -125,11 +127,6 @@ function genaro_pf_fields() {
 		'project_stack'        => array(
 			'type'        => 'string',
 			'description' => __( 'Technologies, separated by commas.', 'portfolio-projects' ),
-			'sanitize'    => 'sanitize_text_field',
-		),
-		'project_caption'      => array(
-			'type'        => 'string',
-			'description' => __( 'Text above the screenshot. Empty: the domain of the link.', 'portfolio-projects' ),
 			'sanitize'    => 'sanitize_text_field',
 		),
 		'project_icon'         => array(

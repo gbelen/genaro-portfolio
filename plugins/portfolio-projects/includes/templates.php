@@ -18,6 +18,7 @@ function genaro_pf_get_projects( $type, $layout ) {
 	$projects = get_posts(
 		array(
 			'post_type'   => 'project',
+			'lang'        => genaro_pf_default_language(),
 			'numberposts' => 100,
 			'orderby'     => array(
 				'menu_order' => 'ASC',
@@ -34,16 +35,15 @@ function genaro_pf_get_projects( $type, $layout ) {
 	);
 
 	if ( 'wall' === $layout ) {
-		return $projects;
+		return array_map( 'genaro_pf_translate', $projects );
 	}
 
 	// Filtered here and not in the query: a project saved with the default size has no meta row to find.
-	return array_values(
-		array_filter(
-			$projects,
-			static fn( $project ) => genaro_pf_field( $project, 'layout' ) === $layout
-		)
+	$projects = array_filter(
+		$projects,
+		static fn( $project ) => genaro_pf_field( $project, 'layout' ) === $layout
 	);
+	return array_map( 'genaro_pf_translate', array_values( $projects ) );
 }
 
 /**
@@ -65,17 +65,23 @@ function genaro_pf_field( $project, $name ) {
  */
 function genaro_pf_partner( $project ) {
 	$terms = get_the_terms( $project, 'project_partner' );
-	return $terms && ! is_wp_error( $terms ) ? $terms[0]->name : '';
+	if ( ! $terms || is_wp_error( $terms ) ) {
+		return '';
+	}
+
+	// A project without a translation still shows its label in the language of the page.
+	$translated = function_exists( 'pll_get_term' ) ? pll_get_term( $terms[0]->term_id, genaro_pf_language() ) : 0;
+	return $translated ? get_term( $translated )->name : $terms[0]->name;
 }
 
 /**
- * Screenshot inside a small browser window. Empty if the project has no image.
+ * Screenshot with rounded corners. Empty if the project has no image.
  *
  * @param WP_Post $project Project.
  * @param string  $sizes   Value of the image "sizes" attribute.
  * @return string
  */
-function genaro_pf_window( $project, $sizes ) {
+function genaro_pf_shot( $project, $sizes ) {
 	$image = get_the_post_thumbnail(
 		$project,
 		'full',
@@ -88,15 +94,7 @@ function genaro_pf_window( $project, $sizes ) {
 		return '';
 	}
 
-	$caption = genaro_pf_field( $project, 'caption' );
-	if ( ! $caption ) {
-		$caption = preg_replace( '/^www\./', '', (string) wp_parse_url( genaro_pf_field( $project, 'url' ), PHP_URL_HOST ) );
-	}
-
-	return '<div class="pfp-window">'
-		. ( $caption ? '<span class="pfp-window__bar">' . esc_html( $caption ) . '</span>' : '' )
-		. $image
-		. '</div>';
+	return '<div class="pfp-shot">' . $image . '</div>';
 }
 
 /**
@@ -106,9 +104,9 @@ function genaro_pf_window( $project, $sizes ) {
  * @return string
  */
 function genaro_pf_render_feature( $project ) {
-	$url    = genaro_pf_field( $project, 'url' );
-	$window = genaro_pf_window( $project, '(min-width: 900px) 60vw, 90vw' );
-	$phone  = wp_get_attachment_image(
+	$url   = genaro_pf_field( $project, 'url' );
+	$shot  = genaro_pf_shot( $project, '(min-width: 900px) 60vw, 90vw' );
+	$phone = wp_get_attachment_image(
 		genaro_pf_field( $project, 'mobile_image' ),
 		'full',
 		false,
@@ -118,7 +116,7 @@ function genaro_pf_render_feature( $project ) {
 			'sizes'   => '(min-width: 900px) 15vw, 22vw',
 		)
 	);
-	$label  = implode( '. ', array_filter( array( genaro_pf_partner( $project ), genaro_pf_field( $project, 'details' ) ) ) );
+	$label = implode( '. ', array_filter( array( genaro_pf_partner( $project ), genaro_pf_field( $project, 'details' ) ) ) );
 
 	$html = '<article class="pfp-feature">';
 
@@ -128,10 +126,10 @@ function genaro_pf_render_feature( $project ) {
 			esc_url( $url ),
 			/* translators: %s: project name. */
 			esc_attr( sprintf( __( 'Visit %s', 'portfolio-projects' ), get_the_title( $project ) ) ),
-			$window . $phone
+			$shot . $phone
 		);
 	} else {
-		$html .= sprintf( '<div class="pfp-feature__media%1$s">%2$s</div>', $phone ? ' has-phone' : '', $window . $phone );
+		$html .= sprintf( '<div class="pfp-feature__media%1$s">%2$s</div>', $phone ? ' has-phone' : '', $shot . $phone );
 	}
 
 	$html .= '<div class="pfp-feature__text">'
@@ -158,13 +156,13 @@ function genaro_pf_render_feature( $project ) {
  * @return string
  */
 function genaro_pf_render_card( $project ) {
-	$url    = genaro_pf_field( $project, 'url' );
-	$window = genaro_pf_window( $project, '(min-width: 960px) 30vw, (min-width: 600px) 45vw, 90vw' );
-	$inner  = $window . '<strong class="pfp-card__name">' . esc_html( get_the_title( $project ) ) . '</strong>';
+	$url   = genaro_pf_field( $project, 'url' );
+	$shot  = genaro_pf_shot( $project, '(min-width: 960px) 30vw, (min-width: 600px) 45vw, 90vw' );
+	$inner = $shot . '<strong class="pfp-card__name">' . esc_html( get_the_title( $project ) ) . '</strong>';
 
 	return sprintf(
 		'<li class="pfp-card%1$s">%2$s%3$s%4$s</li>',
-		$window ? '' : ' has-no-image',
+		$shot ? '' : ' has-no-image',
 		$url ? '<a href="' . esc_url( $url ) . '">' . $inner . '</a>' : $inner,
 		genaro_pf_partner( $project ) ? '<span class="pfp-label">' . esc_html( genaro_pf_partner( $project ) ) . '</span>' : '',
 		$project->post_excerpt ? '<p>' . esc_html( $project->post_excerpt ) . '</p>' : ''
@@ -232,7 +230,8 @@ function genaro_pf_render_wall( $project ) {
 	}
 
 	// A published case study with the same slug gets its link here.
-	$case = post_type_exists( 'case_study' ) ? get_page_by_path( $project->post_name, OBJECT, 'case_study' ) : null;
+	$case = post_type_exists( 'case_study' ) ? get_page_by_path( genaro_pf_slug( $project ), OBJECT, 'case_study' ) : null;
+	$case = $case ? genaro_pf_translate( $case ) : null;
 	if ( $case && 'publish' === $case->post_status ) {
 		$link .= sprintf(
 			'<a class="pfp-tile__link" href="%1$s">%2$s</a>',
@@ -254,7 +253,7 @@ function genaro_pf_render_wall( $project ) {
 		$picture = do_blocks( $project->post_content );
 	}
 
-	return sprintf( '<li class="pfp-tile%1$s" id="project-%2$s">', $is_large ? ' is-large' : '', esc_attr( $project->post_name ) )
+	return sprintf( '<li class="pfp-tile%1$s" id="project-%2$s">', $is_large ? ' is-large' : '', esc_attr( genaro_pf_slug( $project ) ) )
 		. '<div class="pfp-tile__text"><span class="pfp-tile__icon">' . $icon . '</span>'
 		. '<h3 class="pfp-tile__name">' . esc_html( get_the_title( $project ) ) . '</h3>'
 		. ( $details ? '<p class="pfp-tile__kind">' . esc_html( $details ) . '</p>' : '' )

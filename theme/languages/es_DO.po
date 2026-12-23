@@ -1,0 +1,37 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: genaro\n"
+"Language: es_DO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Stores"
+msgstr "Tiendas"
+
+msgid "Websites"
+msgstr "Webs"
+
+msgid "Products"
+msgstr "Productos"
+
+msgid "Services"
+msgstr "Servicios"
+
+msgid "Experience"
+msgstr "Experiencia"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Menu"
+msgstr "Menú"
+
+msgid "Genaro web development, home"
+msgstr "Genaro, desarrollo web, inicio"
+
+msgid "Skip to content"
+msgstr "Ir al contenido"
+
+msgid "Choose a language"
+msgstr "Elegir idioma"
