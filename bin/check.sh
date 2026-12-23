@@ -56,7 +56,22 @@ check "Spanish menu" 1 "$(count '>Tiendas<')"
 check "Spanish contact text" 1 "$(count 'Escríbeme</h2>')"
 check "Spanish case study linked from its product" 1 "$(count 'href="[^"]*/es/work/mio-connect-pagos-woocommerce/"')"
 check "Spanish case study opens" 200 "$(curl -sL -m 30 -o /dev/null -w '%{http_code}' "$url/es/work/mio-connect-pagos-woocommerce/")"
+
+# Service pages: opens, has one title and a description, and points to the other language.
+service_page() {
+	local html
+	html="$(curl -sL -m 30 -w 'status:%{http_code}' "$url$1")"
+	check "$1 linked from its home page" 1 "$(count "href=\"$1\"")"
+	check "$1 opens, complete, with its translation" "200 1 1 1" \
+		"${html##*status:} $(grep -o '<h1' <<< "$html" | wc -l | tr -d ' ') $(grep -oE '<meta name="description" content="[^"]{50,160}"' <<< "$html" | wc -l | tr -d ' ') $(grep -oE "href=\"[^\"]*$2\" hreflang=\"$3\"" <<< "$html" | wc -l | tr -d ' ')"
+}
+service_page /es/tiendas-online/ /online-store-development/ en
+service_page /es/optimizacion-velocidad-web/ /website-speed-optimization/ en
+service_page /es/mantenimiento-wordpress/ /wordpress-maintenance/ en
 page="$english"
+service_page /online-store-development/ /es/tiendas-online/ es
+service_page /website-speed-optimization/ /es/optimizacion-velocidad-web/ es
+service_page /wordpress-maintenance/ /es/mantenimiento-wordpress/ es
 
 # Nobody should find the name used to log in.
 users="$(curl -sL -m 30 "$url/wp-sitemap.xml" | grep -c 'sitemap-users' || true)"

@@ -59,6 +59,8 @@ npm run package     # Makes dist/genaro-portfolio.zip
 
 Unzip it in the WordPress folder, install Polylang, activate the plugins and run `wp-content/seed/seed.sh` once with WP-CLI. Delete `wp-content/seed` afterwards.
 
+To update a site that is already running, copy `dist/genaro-update.tar.gz` and `dist/update-server.sh` to the server and run the script. It keeps the texts edited in the admin.
+
 ## Structure
 
 ```

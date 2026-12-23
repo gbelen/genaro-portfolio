@@ -1,0 +1,26 @@
+[
+	{
+		"slug": "online-store-development",
+		"spanish": "tiendas-online",
+		"title": "Online store development with WooCommerce",
+		"excerpt": "I build WooCommerce stores with card payments, shipping and stock that you manage yourself. On the web since 2011, for agencies and direct clients.",
+		"home_text": "and keep it fast and measured.",
+		"home_link": "How I build an online store"
+	},
+	{
+		"slug": "website-speed-optimization",
+		"spanish": "optimizacion-velocidad-web",
+		"title": "Website speed optimization",
+		"excerpt": "I make WordPress websites and stores faster, measured before and after. The website of Fondesa went from 70 to 95 on PageSpeed.",
+		"home_text": "measured before and after.",
+		"home_link": "How I speed up a website"
+	},
+	{
+		"slug": "wordpress-maintenance",
+		"spanish": "mantenimiento-wordpress",
+		"title": "WordPress website maintenance",
+		"excerpt": "I update, protect and back up your WordPress website, even if someone else built it. I look after 10+ sites today, with a PDF report.",
+		"home_text": "my own plugin</a>.",
+		"home_link": "How I look after a website"
+	}
+]

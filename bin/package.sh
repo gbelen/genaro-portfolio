@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Makes dist/genaro-portfolio.zip, with what a server needs: theme, plugins and starting content.
+# Makes dist/genaro-portfolio.zip (new site) and dist/genaro-update.tar.gz (update), with what a server needs: theme, plugins and starting content.
 # Unzip it in the WordPress folder; every file goes inside wp-content/.
 #
 # Usage: npm run package
@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 
 npm run build
 
-rm -rf dist
+rm -rf dist/wp-content dist/genaro-portfolio.zip dist/genaro-update.tar.gz
 content=dist/wp-content
 mkdir -p "$content/themes/genaro" "$content/plugins"
 
@@ -25,5 +25,7 @@ cp bin/seed.sh bin/check.sh "$content/seed/"
 find dist -name '.DS_Store' -delete
 
 (cd dist && zip -qr genaro-portfolio.zip wp-content)
+COPYFILE_DISABLE=1 tar --no-xattrs -czf dist/genaro-update.tar.gz -C dist wp-content
+cp bin/update-server.sh dist/
 rm -rf "$content"
-ls -lh dist/genaro-portfolio.zip
+ls -lh dist/genaro-portfolio.zip dist/genaro-update.tar.gz

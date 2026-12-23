@@ -183,6 +183,13 @@
 			}
 		}
 	},
+	"customTemplates": [
+		{
+			"name": "service",
+			"title": "Service page",
+			"postTypes": [ "page" ]
+		}
+	],
 	"templateParts": [
 		{
 			"name": "header",

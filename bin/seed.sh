@@ -87,3 +87,8 @@ if [ "$force" = "--force" ]; then
 else
 	wp eval-file wp-content/seed/translations.php < /dev/null
 fi
+if [ "$force" = "--force" ]; then
+	wp eval-file wp-content/seed/services.php force < /dev/null
+else
+	wp eval-file wp-content/seed/services.php < /dev/null
+fi

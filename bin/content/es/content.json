@@ -141,5 +141,28 @@
 			"details": "Herramienta para asistentes de IA",
 			"content": "<!-- wp:group {\"className\":\"genaro-tools\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group genaro-tools\"><!-- wp:paragraph -->\n<p><strong>Sus tres herramientas</strong></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><code>ventas_hoy</code> Ventas, pedidos y ticket promedio de un día</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>buscar_pedido</code> Encuentra un pedido por número, nombre, correo o teléfono</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>pedidos_pendientes</code> Qué enviar o confirmar, del más antiguo al más nuevo</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
 		}
+	],
+	"services": [
+		{
+			"slug": "tiendas-online",
+			"title": "Tiendas online en República Dominicana",
+			"excerpt": "Creo tiendas online en WooCommerce, con pago con tarjeta, envíos e inventario que manejas tú. Hago webs desde 2011 y trabajo desde Santo Domingo.",
+			"home_text": "y la mantengo rápida y bien medida.",
+			"home_link": "Así hago una tienda online"
+		},
+		{
+			"slug": "optimizacion-velocidad-web",
+			"title": "Optimización de velocidad para tu página web",
+			"excerpt": "Hago más rápida tu web o tienda en WordPress y mido el antes y el después. Con la web de Fondesa pasé de 70 a 95 en PageSpeed.",
+			"home_text": "con medidas de antes y después.",
+			"home_link": "Así acelero una web"
+		},
+		{
+			"slug": "mantenimiento-wordpress",
+			"title": "Mantenimiento de páginas web en WordPress",
+			"excerpt": "Actualizo, protejo y respaldo tu web en WordPress, aunque la haya hecho otra persona. Hoy cuido más de 10 sitios, con un reporte en PDF.",
+			"home_text": "mi propio plugin</a>.",
+			"home_link": "Así cuido una web"
+		}
 	]
 }
