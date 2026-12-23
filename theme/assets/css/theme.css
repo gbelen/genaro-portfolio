@@ -1,350 +1,330 @@
 /**
  * Genaro theme: component styles.
  *
- * theme.json handles tokens (colors, type, spacing). This file only styles
+ * theme.json holds the tokens (colors, type, spacing). This file only styles
  * the theme's own components (classes starting with "genaro-").
  */
 
-/* ---------- Sections ---------- */
-
-.genaro-section {
-	padding-top: clamp(3.5rem, 8vw, 6rem);
-	padding-bottom: clamp(3.5rem, 8vw, 6rem);
+:root {
+	--genaro-bar: 64px;
+	--genaro-gutter: max(5vw, 1rem, (100% - 1240px) / 2);
 }
 
-.genaro-eyebrow {
-	color: var(--wp--preset--color--primary);
-	font-size: 0.8125rem;
-	font-weight: 700;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	margin-bottom: 0;
-}
-
-.genaro-eyebrow + .wp-block-heading {
-	margin-block-start: 0.5rem;
-}
-
-.genaro-section > .wp-block-heading {
-	margin-bottom: 2rem;
-}
-
-.genaro-split {
-	gap: clamp(2rem, 6vw, 5rem);
-}
-
-/* ---------- Header ---------- */
-
-.genaro-header {
-	position: sticky;
-	top: 0;
-	z-index: 10;
-	background: var(--wp--preset--color--base);
-	border-bottom: 1px solid rgb(56 55 93 / 10%);
-}
-
-body.admin-bar .genaro-header {
-	top: 32px;
-}
-
-.genaro-nav a {
-	color: var(--wp--preset--color--contrast);
-	font-weight: 600;
-	text-decoration: none;
-}
-
-.genaro-nav a:hover {
-	color: var(--wp--preset--color--primary);
-}
-
-.genaro-nav .genaro-nav__cta a {
-	background: var(--wp--preset--color--primary);
-	border-radius: 6px;
-	color: var(--wp--preset--color--base);
-	padding: 0.5rem 1.1rem;
-}
-
-.genaro-nav .genaro-nav__cta a:hover {
-	background: var(--wp--preset--color--contrast);
-	color: var(--wp--preset--color--base);
-}
-
-/* ---------- Hero ---------- */
-
-.genaro-hero h1 {
-	font-size: clamp(2.5rem, 5vw, 4rem);
-	letter-spacing: -0.02em;
-	line-height: 1.05;
-}
-
-.genaro-lead {
-	font-size: clamp(1.125rem, 1.6vw, 1.375rem);
-	max-width: 52ch;
-}
-
-.genaro-availability::before {
-	background: var(--wp--preset--color--accent);
-	border-radius: 50%;
-	content: "";
-	display: inline-block;
-	height: 0.6rem;
-	margin-right: 0.5rem;
-	width: 0.6rem;
-}
-
-.genaro-hero__art {
-	aspect-ratio: 1;
-	background: radial-gradient(circle at 30% 30%, var(--wp--preset--color--surface), #e6e8f2);
-	border-radius: 50%;
-	display: grid;
-	margin: 0 auto;
-	max-width: 400px;
-	place-items: center;
-	position: relative;
-}
-
-/* Decorative ring in brand green (decoration only, never text). */
-.genaro-hero__art::after {
-	border: 2px dashed var(--wp--preset--color--accent);
-	border-radius: 50%;
-	content: "";
-	inset: -14px;
-	position: absolute;
-}
-
-.genaro-hero__art img {
-	height: auto;
-	width: 55%;
-}
-
-.genaro-stats {
-	border-top: 1px solid rgb(56 55 93 / 12%);
-	margin-top: clamp(2.5rem, 6vw, 4rem);
-	padding-top: 2rem;
-}
-
-.genaro-stats p {
-	font-size: 0.95rem;
-	margin: 0;
-}
-
-.genaro-stats strong {
-	color: var(--wp--preset--color--primary);
-	display: block;
-	font-size: clamp(1.75rem, 3vw, 2.5rem);
-	line-height: 1.1;
-	margin-bottom: 0.25rem;
-}
-
-/* Mobile already looked good: keep the art out of the way there. */
-@media (max-width: 781px) {
-	.genaro-hero__art {
-		display: none;
+@media (min-width: 900px) {
+	:root {
+		--genaro-bar: 76px;
 	}
 }
 
-/* ---------- Cards ---------- */
-
-.genaro-card {
-	background: var(--wp--preset--color--base);
-	border-radius: 12px;
-	display: flex;
-	flex-direction: column;
-	padding: 1.75rem;
+html {
+	scroll-padding-top: var(--genaro-bar);
 }
 
-.genaro-card h3 {
-	margin-top: 0.25rem;
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
 }
 
-.genaro-card h3 a {
+body .wp-site-blocks > * {
+	margin-block: 0;
+}
+
+h1,
+h2 {
+	font-stretch: 112%;
+	text-wrap: balance;
+}
+
+a {
+	text-underline-offset: 4px;
+}
+
+/* ---------- Buttons ---------- */
+
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	background: transparent;
+	border: 2px solid currentcolor;
 	color: inherit;
+	padding: 0.7rem 1.5rem;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: var(--wp--preset--color--contrast);
+	border-color: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+/* ---------- Header: a bar that stays on screen ---------- */
+
+.genaro-header {
+	align-items: center;
+	background: var(--wp--preset--color--lavender);
+	display: flex;
+	gap: 28px;
+	height: var(--genaro-bar);
+	justify-content: space-between;
+	padding-inline: var(--genaro-gutter);
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	z-index: 10;
+}
+
+.genaro-header.is-scrolled {
+	box-shadow: 0 2px 14px rgb(32 31 61 / 16%);
+}
+
+.genaro-header > * {
+	margin-block: 0;
+}
+
+.genaro-logo img {
+	display: block;
+	height: auto;
+	width: 148px;
+}
+
+.genaro-toggle {
+	display: none;
+}
+
+.genaro-menu .wp-block-navigation__container {
+	gap: 28px;
+}
+
+.genaro-menu a {
+	font-weight: 600;
+	padding-block: 10px;
 	text-decoration: none;
 }
 
-.genaro-card h3 a:hover {
+.genaro-menu a:hover {
 	text-decoration: underline;
 }
 
-.genaro-metric {
-	color: var(--wp--preset--color--accent-dark);
-	font-size: 0.875rem;
-	font-weight: 700;
-	letter-spacing: 0.06em;
-	margin: 0;
-	text-transform: uppercase;
-}
-
-/* Whole card clickable: the title link stretches over the card. */
-.genaro-card--link {
-	box-shadow: 0 1px 2px rgb(56 55 93 / 6%), 0 4px 16px rgb(56 55 93 / 6%);
-	position: relative;
-	transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.genaro-card--link:hover {
-	box-shadow: 0 10px 30px rgb(43 58 150 / 15%);
-	transform: translateY(-2px);
-}
-
-.genaro-card--link:focus-within {
-	outline: 2px solid var(--wp--preset--color--primary);
-	outline-offset: 2px;
-}
-
-.genaro-card--link h3 a::after {
-	content: "";
-	inset: 0;
-	position: absolute;
-}
-
-.genaro-card--link h3 a:focus {
-	outline: none;
-}
-
-.genaro-more {
-	color: var(--wp--preset--color--primary);
-	font-weight: 600;
-	margin-top: auto;
-	padding-top: 1rem;
-}
-
-.genaro-card--outline {
-	background: transparent;
-	border: 1px solid rgb(56 55 93 / 15%);
-}
-
-.genaro-card--outline p {
-	margin-top: 0.5rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.genaro-card--link {
-		transition: none;
+/* Phones and tablets: three lines that turn into an X; the menu slides in from the left. */
+@media (max-width: 899px) {
+	.genaro-toggle {
+		background: none;
+		border: 0;
+		color: inherit;
+		cursor: pointer;
+		display: grid;
+		gap: 6px;
+		height: 48px;
+		padding: 0;
+		place-content: center end;
+		position: relative;
+		width: 48px;
+		z-index: 2;
 	}
 
-	.genaro-card--link:hover {
+	.genaro-toggle span {
+		background: currentcolor;
+		display: block;
+		height: 3px;
+		width: 30px;
+	}
+
+	.genaro-header .genaro-menu {
+		background: var(--wp--preset--color--contrast);
+		color: var(--wp--preset--color--base);
+		inset: 0;
+		overflow-y: auto;
+		padding: 96px max(5vw, 1rem) 32px;
+		position: fixed;
+		transform: translateX(-100%);
+		visibility: hidden;
+		z-index: 1;
+	}
+
+	.genaro-menu .wp-block-navigation__container {
+		align-items: stretch;
+		flex-direction: column;
+		gap: 0;
+		width: 100%;
+	}
+
+	.genaro-menu .wp-block-navigation-item {
+		align-items: stretch;
+		border-bottom: 1px solid #55547f;
+		flex-direction: column;
+	}
+
+	.genaro-menu a {
+		font-size: 1.75rem;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+		padding-block: 15px;
+	}
+
+	.genaro-header.is-open .genaro-menu {
 		transform: none;
+		visibility: visible;
+	}
+
+	.is-open .genaro-toggle {
+		color: var(--wp--preset--color--base);
+	}
+
+	.is-open :focus-visible {
+		outline-color: var(--wp--preset--color--base);
+	}
+
+	.is-open .genaro-toggle span:nth-child(1) {
+		transform: translateY(9px) rotate(45deg);
+	}
+
+	.is-open .genaro-toggle span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.is-open .genaro-toggle span:nth-child(3) {
+		transform: translateY(-9px) rotate(-45deg);
+	}
+
+	html:has(.genaro-header.is-open) {
+		overflow: hidden;
 	}
 }
 
-/* ---------- Chips ---------- */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+	.genaro-toggle,
+	.genaro-toggle span {
+		transition: color 0.3s, transform 0.3s, opacity 0.15s;
+	}
 
-.genaro-chips {
+	.genaro-menu {
+		transition: transform 0.35s ease, visibility 0s 0.35s;
+	}
+
+	.is-open .genaro-menu {
+		transition: transform 0.35s ease, visibility 0s;
+	}
+}
+
+/* The admin bar scrolls away on small phones, so the header goes to the very top. */
+@media (max-width: 600px) {
+	.genaro-header {
+		top: 0;
+	}
+}
+
+/* ---------- Hero: fills the first screen ---------- */
+
+.genaro-hero {
+	background: var(--wp--preset--color--lavender) url("../images/mark.svg") no-repeat right -6vw top 0 / min(56vw, 760px);
 	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	list-style: none;
-	padding: 0;
+	flex-direction: column;
+	min-height: calc(100vh - var(--genaro-bar) - var(--wp-admin--admin-bar--height, 0px));
+	min-height: calc(100svh - var(--genaro-bar) - var(--wp-admin--admin-bar--height, 0px));
+	padding: 40px var(--genaro-gutter) 20px;
 }
 
-.genaro-chips li {
-	background: var(--wp--preset--color--surface);
-	border-radius: 999px;
-	font-size: 0.875rem;
-	font-weight: 500;
-	margin: 0;
-	padding: 0.3rem 0.8rem;
+.genaro-hero.genaro-hero > * {
+	margin-block: 0;
 }
 
-/* ---------- Timeline ---------- */
-
-.genaro-timeline {
-	border-left: 2px solid var(--wp--preset--color--accent);
-	list-style: none;
-	margin: 0;
-	padding: 0 0 0 1.75rem;
+.genaro-hero.genaro-hero > h1 {
+	line-height: 0.98;
+	margin-top: auto;
 }
 
-.genaro-timeline li {
-	margin: 0 0 2.25rem;
-	position: relative;
+.genaro-hero.genaro-hero > .genaro-hero__row {
+	display: grid;
+	gap: 26px 56px;
+	margin-block: 26px auto;
 }
 
-.genaro-timeline li:last-child {
-	margin-bottom: 0;
+.genaro-hero__row > * {
+	margin-block: 0;
 }
 
-.genaro-timeline li::before {
-	background: var(--wp--preset--color--primary);
-	border-radius: 50%;
-	box-shadow: 0 0 0 4px var(--wp--preset--color--surface);
-	content: "";
-	height: 12px;
-	left: calc(-1.75rem - 7px);
-	position: absolute;
-	top: 0.35rem;
-	width: 12px;
-}
-
-.genaro-timeline__date {
-	color: var(--wp--preset--color--primary);
-	display: block;
-	font-size: 0.875rem;
+.genaro-hero__role {
 	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
+	line-height: 1.25;
+	max-width: 36ch;
 }
 
-.genaro-timeline strong {
-	display: block;
-	font-size: 1.25rem;
-	margin: 0.15rem 0 0.35rem;
+@media (min-width: 900px) {
+	.genaro-hero__row {
+		grid-template-columns: 7fr 4fr;
+	}
 }
 
-/* ---------- Footer (dark) ---------- */
+.genaro-hero.genaro-hero > .genaro-hero__down {
+	align-self: center;
+	font-weight: 600;
+	margin-top: 32px;
+}
+
+.genaro-hero__down a {
+	display: grid;
+	gap: 6px;
+	justify-items: center;
+	padding: 8px 16px;
+	text-decoration: none;
+}
+
+.genaro-hero__down a:hover {
+	text-decoration: underline;
+}
+
+.genaro-hero__down a::after {
+	background: var(--wp--preset--color--primary);
+	content: "";
+	height: 28px;
+	mask: url("../images/arrow-down.svg") center / contain no-repeat;
+	width: 28px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.genaro-hero__down a::after {
+		animation: genaro-down 1.8s ease-in-out infinite;
+	}
+
+	.genaro-hero__down a:hover::after {
+		animation-play-state: paused;
+	}
+}
+
+@keyframes genaro-down {
+	0%,
+	100% {
+		transform: translateY(-3px);
+	}
+
+	50% {
+		transform: translateY(7px);
+	}
+}
+
+/* ---------- Footer: contact ---------- */
 
 .genaro-footer {
-	padding-bottom: 2rem;
-	padding-top: clamp(3.5rem, 8vw, 5.5rem);
+	background: var(--wp--preset--color--mint);
+	display: grid;
+	gap: 24px;
+	padding: clamp(56px, 8vw, 112px) var(--genaro-gutter);
+}
+
+.genaro-footer > * {
+	margin-block: 0;
 }
 
 .genaro-footer h2 {
-	color: var(--wp--preset--color--base);
-	font-size: clamp(2rem, 4vw, 3rem);
+	max-width: 20ch;
 }
 
-.genaro-footer a {
-	color: var(--wp--preset--color--base);
+.genaro-footer__where {
+	max-width: 56ch;
 }
 
-.genaro-footer a:hover {
-	color: var(--wp--preset--color--accent);
-}
-
-.genaro-footer a:focus-visible {
-	outline-color: var(--wp--preset--color--accent);
-}
-
-/* Indigo on green: 5.27:1, passes AA. */
-.genaro-footer .wp-element-button {
-	background: var(--wp--preset--color--accent);
-	color: var(--wp--preset--color--contrast);
-}
-
-.genaro-footer .wp-element-button:hover {
-	background: var(--wp--preset--color--base);
-	color: var(--wp--preset--color--contrast);
-}
-
-.genaro-footer__links {
-	display: flex;
-	font-size: 1.125rem;
-	font-weight: 600;
-	gap: 1.5rem;
-	justify-content: flex-end;
-	list-style: none;
-	padding: 0;
-}
-
-.genaro-footer__legal {
-	border-top: 1px solid rgb(255 255 255 / 15%);
-	margin-top: 3rem;
-	padding-top: 1.5rem;
-}
-
-@media (max-width: 781px) {
-	.genaro-footer__links {
-		justify-content: flex-start;
-	}
+.genaro-footer__mail {
+	font-size: clamp(1.4375rem, 5.6vw, 4.25rem);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+	line-height: 1.1;
+	overflow-wrap: anywhere;
 }

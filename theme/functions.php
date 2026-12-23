@@ -8,11 +8,11 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Component styles (cards, timeline, chips...). Tokens stay in theme.json.
+ * Component styles and the phone menu script. Design tokens stay in theme.json.
  *
- * The version is the file's modification time, so browsers never keep a stale copy.
+ * The version is each file's modification time, so browsers never keep a stale copy.
  */
-function genaro_enqueue_styles() {
+function genaro_enqueue_assets() {
 	$path = 'assets/css/theme.css';
 	wp_enqueue_style(
 		'genaro-theme',
@@ -20,8 +20,31 @@ function genaro_enqueue_styles() {
 		array(),
 		(string) filemtime( get_theme_file_path( $path ) )
 	);
+
+	$script = 'assets/js/menu.js';
+	wp_enqueue_script(
+		'genaro-menu',
+		get_theme_file_uri( $script ),
+		array(),
+		(string) filemtime( get_theme_file_path( $script ) ),
+		array( 'strategy' => 'defer' )
+	);
 }
-add_action( 'wp_enqueue_scripts', 'genaro_enqueue_styles' );
+add_action( 'wp_enqueue_scripts', 'genaro_enqueue_assets' );
+
+/**
+ * Asks for the font early, so the title doesn't wait for the stylesheet to find it.
+ */
+function genaro_preload_font( $resources ) {
+	$resources[] = array(
+		'href'        => get_theme_file_uri( 'assets/fonts/archivo-latin-variable.woff2' ),
+		'as'          => 'font',
+		'type'        => 'font/woff2',
+		'crossorigin' => 'anonymous',
+	);
+	return $resources;
+}
+add_filter( 'wp_preload_resources', 'genaro_preload_font' );
 
 /**
  * Same styles inside the block editor, so it looks like the front end.
@@ -47,3 +70,21 @@ function genaro_favicon() {
 	);
 }
 add_action( 'wp_head', 'genaro_favicon' );
+
+/**
+ * /cv/ always leads to the current CV.
+ *
+ * Pages link to /cv/ and never to the file, so replacing the PDF breaks no link.
+ */
+function genaro_cv_redirect() {
+	if ( ! is_404() ) {
+		return;
+	}
+	global $wp;
+	if ( 'cv' === $wp->request ) {
+		wp_safe_redirect( get_theme_file_uri( 'assets/files/Genaro-Heredia-Belen-CV.pdf' ), 302, 'Genaro theme' );
+		exit;
+	}
+}
+// Before WordPress' own guess at a similar URL (priority 10).
+add_action( 'template_redirect', 'genaro_cv_redirect', 5 );
