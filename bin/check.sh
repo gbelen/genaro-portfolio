@@ -86,6 +86,13 @@ for anchor in $(grep -oE "href=\"($url/)?#[^\"]+\"" "$page" | sed -E 's/.*#([^"]
 done
 check "no broken section links" "" "$broken"
 
+# Links that leave the site open in a new tab; the others do not.
+tabs="$(grep -oE '<a [^>]*>' "$page" | awk -v site="${url#*://}" '
+	{ out = ($0 ~ /href="https?:\/\//  && index($0, "://" site) == 0) || $0 ~ /href="[^"]*\/cv\/"/; tab = /target="_blank"/ }
+	out && tab { n++ } out != tab { bad++ }
+	END { print (n > 20 ? "many" : n + 0), bad + 0 }')"
+check "only outside links open in a new tab" "many 0" "$tabs"
+
 check "/cv/ leads to the PDF" "200 application/pdf" "$(curl -sL -m 30 -o /dev/null -w '%{http_code} %{content_type}' "$url/cv/")"
 
 exit "$failed"

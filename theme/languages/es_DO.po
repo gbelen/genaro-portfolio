@@ -35,3 +35,6 @@ msgstr "Ir al contenido"
 
 msgid "Choose a language"
 msgstr "Elegir idioma"
+
+msgid "Opens in a new tab"
+msgstr "Se abre en una pestaña nueva"

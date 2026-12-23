@@ -132,3 +132,39 @@ function genaro_cv_redirect() {
 }
 // Before WordPress' own guess at a similar URL (priority 10).
 add_action( 'template_redirect', 'genaro_cv_redirect', 5 );
+
+/**
+ * Opens in a new tab the links that leave the site, and the CV, which is a PDF.
+ *
+ * Links between pages of the site stay in the same tab, so "Back" keeps working.
+ *
+ * @param string $html Content of the page, the header or the footer.
+ * @return string
+ */
+function genaro_new_tab_links( $html ) {
+	$own  = wp_parse_url( home_url(), PHP_URL_HOST );
+	$tags = new WP_HTML_Tag_Processor( $html );
+
+	while ( $tags->next_tag( 'a' ) ) {
+		$url  = (string) $tags->get_attribute( 'href' );
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+		if ( ( $host && $host !== $own ) || '/cv' === untrailingslashit( $path ) ) {
+			$tags->set_attribute( 'target', '_blank' );
+			$tags->set_attribute( 'rel', 'noopener' );
+			$tags->set_attribute( 'aria-describedby', 'genaro-new-tab' );
+		}
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_core/post-content', 'genaro_new_tab_links' );
+add_filter( 'render_block_core/template-part', 'genaro_new_tab_links' );
+
+/**
+ * The notice that screen readers read after those links.
+ */
+function genaro_new_tab_notice() {
+	printf( '<span id="genaro-new-tab" hidden>%s</span>', esc_html__( 'Opens in a new tab', 'genaro' ) );
+}
+add_action( 'wp_footer', 'genaro_new_tab_notice' );
