@@ -4,8 +4,8 @@
 # From then on, the content is edited in the admin, not here.
 #
 # Usage:
-#   bin/seed.sh           Creates what is missing. Never touches existing pages.
-#   bin/seed.sh --force   Also overwrites the Home page with bin/content/home.html.
+#   bin/seed.sh           Creates what is missing. Never touches existing content.
+#   bin/seed.sh --force   Also overwrites the Home page and the projects with bin/content/.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -27,3 +27,9 @@ fi
 
 wp option update show_on_front page < /dev/null
 wp option update page_on_front "$id" < /dev/null
+
+if [ "${1:-}" = "--force" ]; then
+	wp eval-file wp-content/seed/projects.php force < /dev/null
+else
+	wp eval-file wp-content/seed/projects.php < /dev/null
+fi

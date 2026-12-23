@@ -1,0 +1,322 @@
+[
+	{
+		"name": "PAUER",
+		"type": "Store",
+		"partner": "Made independently",
+		"layout": "feature",
+		"details": "WooCommerce with a custom theme, in Spanish and English",
+		"text": "Natural soaps and body washes, handmade in the Dominican Republic and shipped across the country.",
+		"image": "pauer.jpg",
+		"alt": "PAUER online store",
+		"url": "https://pauer.store"
+	},
+	{
+		"name": "Ockap Caviar",
+		"type": "Store",
+		"partner": "With Grupo Peña Defilló",
+		"layout": "card",
+		"url": "https://ockapcaviar.com",
+		"text": "Restaurant and caviar shop in Miami. Tins by weight, filters by price, and table reservations. WooCommerce.",
+		"image": "ockap-shop.jpg",
+		"alt": "Ockap Caviar website"
+	},
+	{
+		"name": "Muse 3 Farm",
+		"type": "Store",
+		"partner": "With Pauermedia",
+		"layout": "card",
+		"url": "https://muse3farm.com",
+		"text": "Family farm in Louisiana that sells meat, eggs and produce online, and hosts farm tours. WooCommerce.",
+		"image": "muse-shop.jpg",
+		"alt": "Muse 3 Farm website"
+	},
+	{
+		"name": "Discover Puerto Plata",
+		"type": "Website",
+		"partner": "With Berrywhale",
+		"layout": "feature",
+		"details": "Custom WordPress theme, in Spanish and English",
+		"text": "The tourism portal of the Dominican north coast, with places to visit, stays, food and events.",
+		"image": "puerto-plata.jpg",
+		"alt": "Discover Puerto Plata home page",
+		"url": "https://discoverpuertoplata.com"
+	},
+	{
+		"name": "Fondesa",
+		"type": "Website",
+		"partner": "With Ogilvy",
+		"layout": "feature",
+		"details": "Custom WordPress theme",
+		"text": "Student loans for studying at home or abroad. I developed the site and brought its PageSpeed score from 70 to 95.",
+		"image": "fondesa.jpg",
+		"alt": "Fondesa home page",
+		"url": "https://fondesa.org"
+	},
+	{
+		"name": "OyeRD",
+		"type": "Website",
+		"partner": "As GHB Digital Lab",
+		"layout": "card",
+		"url": "https://oyerd.com",
+		"text": "Searchable directory of Dominican businesses and professionals around the world.",
+		"image": "oyerd.jpg",
+		"alt": "OyeRD website"
+	},
+	{
+		"name": "Go Samaná",
+		"type": "Website",
+		"partner": "With Berrywhale",
+		"layout": "card",
+		"url": "https://gosamana.com",
+		"text": "Official destination guide in Spanish, English and French.",
+		"image": "go-samana.jpg",
+		"alt": "Go Samaná website"
+	},
+	{
+		"name": "Seminuevos Viamar",
+		"type": "Website",
+		"partner": "With Berrywhale",
+		"layout": "card",
+		"url": "https://seminuevosviamar.com.do",
+		"text": "Used-car search with filters and a loan calculator.",
+		"image": "seminuevos-viamar.jpg",
+		"alt": "Seminuevos Viamar website"
+	},
+	{
+		"name": "Mazda Dominicana",
+		"type": "Website",
+		"partner": "With Berrywhale",
+		"layout": "card",
+		"url": "https://mazda.com.do",
+		"text": "Model catalog, quote requests and test drive booking.",
+		"image": "mazda.jpg",
+		"alt": "Mazda Dominicana website"
+	},
+	{
+		"name": "DRR Law",
+		"type": "Website",
+		"partner": "With Pauermedia",
+		"layout": "card",
+		"url": "https://drr-law.com",
+		"text": "Law firm site with practice areas, team and publications.",
+		"image": "drr-law.jpg",
+		"alt": "DRR Law website"
+	},
+	{
+		"name": "Dos Calles",
+		"type": "Website",
+		"partner": "With Grupo Peña Defilló",
+		"layout": "card",
+		"url": "https://doscalles.com",
+		"text": "Art gallery with its spaces, events and programs.",
+		"image": "dos-calles.jpg",
+		"alt": "Dos Calles website"
+	},
+	{
+		"name": "Lexco",
+		"type": "Website",
+		"partner": "As GHB Digital Lab",
+		"layout": "card",
+		"url": "https://lexco.com.do",
+		"text": "Engineering and construction company, with its services and projects.",
+		"image": "lexco.jpg",
+		"alt": "Lexco website"
+	},
+	{
+		"name": "Inprotec",
+		"type": "Website",
+		"partner": "As GHB Digital Lab",
+		"layout": "card",
+		"url": "https://inprotec.do",
+		"text": "Engineering company for security, building automation and fire protection.",
+		"image": "inprotec.jpg",
+		"alt": "Inprotec website"
+	},
+	{
+		"name": "Magna Ingredients",
+		"type": "Website",
+		"partner": "As GHB Digital Lab",
+		"layout": "card",
+		"url": "https://magnaingredients.com",
+		"text": "Food ingredient supplier in the Netherlands. English, French and Spanish.",
+		"image": "magna.jpg",
+		"alt": "Magna Ingredients website"
+	},
+	{
+		"name": "Banco del Progreso",
+		"type": "Brand",
+		"partner": "With Ogilvy",
+		"layout": "feature",
+		"text": "Corporate website for personal, business and premier banking, with daily exchange rates, on desktop and mobile. The bank later merged into Scotiabank.",
+		"image": "progreso.jpg",
+		"alt": "Banco del Progreso home page on desktop, with promotions, exchange rates and shortcuts to products",
+		"caption": "Banco del Progreso, 2020",
+		"mobile_image": "progreso-mobile.jpg",
+		"mobile_alt": "The same home page on a phone"
+	},
+	{
+		"name": "UNIBE",
+		"type": "Brand",
+		"partner": "With Berrywhale",
+		"layout": "feature",
+		"text": "Website of Universidad Iberoamericana, in Santo Domingo, with its schools, degree programs, admissions, news and events. It has since been redesigned.",
+		"image": "unibe.jpg",
+		"alt": "UNIBE home page, with its main menus and a banner for graduate admissions",
+		"caption": "UNIBE, January 2025"
+	},
+	{
+		"name": "Seguros Universal",
+		"type": "Brand",
+		"partner": "With Berrywhale",
+		"layout": "card",
+		"text": "Websites for the insurer and its group, including Grupo Universal and AFI Universal."
+	},
+	{
+		"name": "APAP",
+		"type": "Brand",
+		"partner": "With Ogilvy",
+		"layout": "card",
+		"text": "Landing pages for the Cero de Oro campaign over several years, and others within the APAP site."
+	},
+	{
+		"name": "Zona Franca Santiago",
+		"type": "Website",
+		"partner": "With Berrywhale",
+		"layout": "list",
+		"url": "https://www.zonafrancasantiago.com"
+	},
+	{
+		"name": "Viamar Noticias",
+		"type": "Website",
+		"partner": "With Berrywhale",
+		"layout": "list",
+		"url": "https://viamarnoticias.com.do"
+	},
+	{
+		"name": "Basílica de la Altagracia",
+		"type": "Website",
+		"partner": "With Berrywhale",
+		"layout": "list",
+		"url": "https://basilicaaltagracia.do/"
+	},
+	{
+		"name": "Winston County Self Help (WCSHC)",
+		"type": "Website",
+		"partner": "With Pauermedia",
+		"layout": "list",
+		"url": "https://wcshc.com"
+	},
+	{
+		"name": "Nueva Utopía",
+		"type": "Website",
+		"partner": "With Pauermedia",
+		"layout": "list",
+		"url": "https://nuevautopia.org/"
+	},
+	{
+		"name": "Dew of Heaven Children's Garden",
+		"type": "Website",
+		"partner": "With Pauermedia",
+		"layout": "list"
+	},
+	{
+		"name": "Colegio Lux Mundi",
+		"type": "Website",
+		"partner": "As GHB Digital Lab",
+		"layout": "list"
+	},
+	{
+		"name": "Constru-Yo",
+		"type": "Website",
+		"partner": "As GHB Digital Lab",
+		"layout": "list",
+		"url": "https://constru-yo.com"
+	},
+	{
+		"name": "Inside DR",
+		"type": "Website",
+		"partner": "As GHB Digital Lab",
+		"layout": "list",
+		"url": "https://insidedr.org"
+	},
+	{
+		"name": "Dr. Kelvin Eusebio",
+		"type": "Website",
+		"partner": "As GHB Digital Lab",
+		"layout": "list",
+		"url": "https://kelvineusebiomd.com"
+	},
+	{
+		"name": "ProntoShop",
+		"type": "Product",
+		"layout": "feature",
+		"details": "Sales platform for WhatsApp",
+		"text": "Small businesses share a catalog and take orders, payments and deliveries from one place.",
+		"stack": "Laravel, React, MySQL",
+		"url": "https://prontoshop.do",
+		"link_text": "Visit prontoshop.do",
+		"image": "prontoshop.jpg",
+		"alt": "ProntoShop home page with a WhatsApp order and the store dashboard",
+		"icon": "icon-prontoshop.png"
+	},
+	{
+		"name": "MIO Connect",
+		"type": "Product",
+		"layout": "card",
+		"details": "Payment plugin for WooCommerce",
+		"text": "Card payments with 3D Secure. It confirms each payment in four ways, so paid orders don't get lost. Sold with licenses and used by 4 merchants.",
+		"stack": "PHP, WooCommerce, Freemius",
+		"url": "https://mioconnect.com.do",
+		"link_text": "mioconnect.com.do",
+		"image": "mio.jpg",
+		"alt": "MIO Connect website with the plugin settings screen",
+		"icon": "icon-mio.png"
+	},
+	{
+		"name": "AuraSoft",
+		"type": "Product",
+		"layout": "card",
+		"details": "Software for dental clinics",
+		"text": "Appointments, patient records, cash register and Dominican electronic invoicing (e-CF) in one system.",
+		"stack": "Laravel, React, MySQL",
+		"url": "https://aura.ghbdigitallab.com",
+		"link_text": "aura.ghbdigitallab.com",
+		"image": "aurasoft.jpg",
+		"alt": "AuraSoft dashboard with demo data: waiting room, appointments and cash register",
+		"icon": "icon-aurasoft.png"
+	},
+	{
+		"name": "Maintenance Web Report",
+		"type": "Product",
+		"layout": "card",
+		"details": "WordPress plugin",
+		"text": "Logs maintenance work and turns it into a branded PDF, synced to my client portal.",
+		"stack": "PHP, REST API, Next.js",
+		"url": "https://wordpress.org/plugins/genaro-maintenance-web-report/",
+		"link_text": "View on WordPress.org",
+		"icon": "icon-gmwr.png",
+		"content": "<!-- wp:group {\"className\":\"genaro-report\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group genaro-report\"><!-- wp:paragraph -->\n<p><strong>Sample report</strong></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Plugins updated <strong>Done</strong></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Backup checked <strong>Done</strong></li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>PHP version <em>Needs update</em></li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
+	},
+	{
+		"name": "Readinbio",
+		"type": "Product",
+		"layout": "card",
+		"details": "Link-in-bio pages for creators",
+		"text": "Links, store and blog on a single page, with Amazon affiliate product sync.",
+		"stack": "Next.js, Vercel",
+		"url": "https://readinbio.com",
+		"link_text": "readinbio.com",
+		"image": "readinbio.jpg",
+		"alt": "A Readinbio page on a phone, with sample links and visits",
+		"icon": "icon-readinbio.png"
+	},
+	{
+		"name": "WooCommerce MCP server",
+		"type": "Product",
+		"layout": "card",
+		"details": "Tool for AI assistants",
+		"text": "Lets assistants such as Claude answer questions about a store. It only reads, so it can't change anything.",
+		"stack": "TypeScript, Model Context Protocol",
+		"content": "<!-- wp:group {\"className\":\"genaro-tools\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group genaro-tools\"><!-- wp:paragraph -->\n<p><strong>Its three tools</strong></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><code>ventas_hoy</code> Sales, orders and average order for a day</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>buscar_pedido</code> Finds an order by number, name, email or phone</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>pedidos_pendientes</code> What to ship or confirm, oldest first</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
+	}
+]
