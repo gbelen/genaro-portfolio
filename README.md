@@ -51,6 +51,14 @@ npm run lint:css
 npm run check       # Smoke test. Another port: npm run check -- http://localhost:8890
 ```
 
+## Put it on a server
+
+```bash
+npm run package     # Makes dist/genaro-portfolio.zip
+```
+
+Unzip it in the WordPress folder, install Polylang, activate the plugins and run `wp-content/seed/seed.sh` once with WP-CLI. Delete `wp-content/seed` afterwards.
+
 ## Structure
 
 ```
@@ -60,6 +68,7 @@ plugins/portfolio-seo/        Description, sharing tags, structured data and hid
 plugins/case-study-block/     Case study post type
 bin/seed.sh                   Turns an empty WordPress into this site
 bin/check.sh                  Smoke test
+bin/package.sh                Makes the zip for the server
 bin/content/                  Starting content in English, with the Spanish texts in es/
 .github/workflows/ci.yml      Checks that run on every push
 .wp-env.json                  Local environment

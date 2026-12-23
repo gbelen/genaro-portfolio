@@ -5,6 +5,9 @@ vendor/
 # Archivos compilados del bloque (los genera `npm run build`)
 build/
 
+# Paquete para el servidor (lo genera `npm run package`)
+dist/
+
 # Secretos y configuración personal: nunca al repo
 .env
 .env.*

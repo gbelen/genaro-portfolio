@@ -14,7 +14,8 @@
     "lint:js": "wp-scripts lint-js plugins/portfolio-projects/src theme/assets/js",
     "lint:css": "wp-scripts lint-style 'plugins/portfolio-projects/src/**/*.css' 'theme/assets/css/*.css'",
     "seed": "bin/seed.sh",
-    "check": "bin/check.sh"
+    "check": "bin/check.sh",
+    "package": "bin/package.sh"
   },
   "devDependencies": {
     "@wordpress/env": "^12.2.0",

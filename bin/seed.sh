@@ -10,14 +10,24 @@
 #                         and the case studies with bin/content/.
 #
 # WP_ENV_CONTAINER=tests-cli runs it on the second WordPress of wp-env (for tests).
+#
+# On a server it is wp-content/seed/seed.sh, from the package made by bin/package.sh, and
+# uses the WP-CLI installed there. Run it as the user that owns the WordPress files.
 
 set -euo pipefail
-cd "$(dirname "$0")/.."
-
-container="${WP_ENV_CONTAINER:-cli}"
+here="$(cd "$(dirname "$0")" && pwd)"
 force="${1:-}"
 
-wp() { npx wp-env run "$container" wp "$@"; }
+if [ -d "$here/content" ]; then
+	content="$here/content"
+	container="${WP_ENV_CONTAINER:-cli}"
+	cd "$here/.."
+	wp() { npx wp-env run "$container" wp "$@"; }
+else
+	content="$here"
+	cd "$here/../.."
+	wp() { command wp "$@"; }
+fi
 
 # Texts that search engines and social networks show. Written in the admin after this:
 # Settings > General, and the excerpt and featured image of the Home page.
@@ -48,11 +58,11 @@ wp rewrite structure '/%postname%/' < /dev/null
 id="$(wp post list --post_type=page --name=home --post_status=any --lang=en --field=ID 2>/dev/null < /dev/null | tr -d '[:space:]')"
 
 if [ -z "$id" ]; then
-	id="$(wp post create - --post_type=page --post_title=Home --post_name=home --post_status=publish --porcelain 2>/dev/null < bin/content/home.html | tr -d '[:space:]')"
+	id="$(wp post create - --post_type=page --post_title=Home --post_name=home --post_status=publish --porcelain 2>/dev/null < "$content/home.html" | tr -d '[:space:]')"
 	search_texts "$id"
 	echo "Home page created (ID $id)."
 elif [ "$force" = "--force" ]; then
-	wp post update "$id" - < bin/content/home.html
+	wp post update "$id" - < "$content/home.html"
 	search_texts "$id"
 	echo "Home page overwritten (ID $id)."
 else
