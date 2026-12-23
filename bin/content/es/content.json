@@ -101,7 +101,7 @@
 		},
 		{
 			"name": "Seguros Universal",
-			"text": "Webs de la aseguradora y su grupo, incluidos Grupo Universal y AFI Universal."
+			"text": "Webs de la aseguradora y su grupo, incluida AFI Universal."
 		},
 		{
 			"name": "APAP",
@@ -140,6 +140,26 @@
 			"text": "Permite que asistentes como Claude respondan preguntas sobre una tienda. Solo lee, así que no puede cambiar nada.",
 			"details": "Herramienta para asistentes de IA",
 			"content": "<!-- wp:group {\"className\":\"genaro-tools\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group genaro-tools\"><!-- wp:paragraph -->\n<p><strong>Sus tres herramientas</strong></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><code>ventas_hoy</code> Ventas, pedidos y ticket promedio de un día</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>buscar_pedido</code> Encuentra un pedido por número, nombre, correo o teléfono</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>pedidos_pendientes</code> Qué enviar o confirmar, del más antiguo al más nuevo</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
+		},
+		{
+			"name": "DAR",
+			"text": "Agencia cultural de Róterdam. Su tienda vende obras de arte, libros y ediciones limitadas. WooCommerce."
+		},
+		{
+			"name": "The Reserve Resort",
+			"text": "Campaña de Fundemar: un “todo incluido” para corales y vida marina, donde se dona reservando una estadía."
+		},
+		{
+			"name": "HB Travel",
+			"text": "Mayorista de viajes de Puerto Rico, con destinos, hoteles, cruceros y tarifarios."
+		},
+		{
+			"name": "Asistencia Universal",
+			"text": "Asistencia vehicular, del hogar y para adultos mayores. Hice la maquetación en HTML y CSS."
+		},
+		{
+			"name": "Grupo Universal",
+			"text": "Web corporativa del grupo financiero dominicano. Hice la maquetación en HTML y CSS."
 		}
 	],
 	"services": [

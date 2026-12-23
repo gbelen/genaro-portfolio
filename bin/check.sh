@@ -26,7 +26,7 @@ count() { { grep -oE "$1" "$page" || true; } | wc -l | tr -d '[:space:]'; }
 check "home page responds" 200 "$(curl -sL -m 60 -o "$page" -w '%{http_code}' "$url/")"
 check "no PHP errors on the page" 0 "$(count '(Fatal error|Warning|Notice|Deprecated)</b>:')"
 check "large projects" 5 "$(count 'class="pfp-feature"')"
-check "cards" 13 "$(count 'class="pfp-card[ "]')"
+check "cards" 18 "$(count 'class="pfp-card[ "]')"
 check "products" 6 "$(count 'class="pfp-tile[ "]')"
 check "career bars" 4 "$(count 'class="pfp-bar"')"
 
@@ -51,7 +51,7 @@ trap 'rm -f "$english" "$page"' EXIT
 check "Spanish home page responds" 200 "$(curl -sL -m 60 -o "$page" -w '%{http_code}' "$url/es/")"
 check "Spanish page declares its language" 1 "$(count '<html lang="es-DO"')"
 check "Spanish title" 1 "$(count '<title>Genaro Heredia Belen [^<]*Desarrollador[^<]*</title>')"
-check "Spanish page has the same projects" "5 13 6" "$(count 'class="pfp-feature"') $(count 'class="pfp-card[ "]') $(count 'class="pfp-tile[ "]')"
+check "Spanish page has the same projects" "5 18 6" "$(count 'class="pfp-feature"') $(count 'class="pfp-card[ "]') $(count 'class="pfp-tile[ "]')"
 check "Spanish menu" 1 "$(count '>Tiendas<')"
 check "Spanish contact text" 1 "$(count 'Escríbeme</h2>')"
 check "Spanish case study linked from its product" 1 "$(count 'href="[^"]*/es/work/mio-connect-pagos-woocommerce/"')"

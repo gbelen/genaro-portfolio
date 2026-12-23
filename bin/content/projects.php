@@ -117,7 +117,7 @@ foreach ( $genaro_projects as $genaro_index => $genaro_item ) {
 				'post_name'    => $genaro_slug,
 				'post_excerpt' => $genaro_item['text'] ?? '',
 				'post_content' => $genaro_item['content'] ?? '',
-				'menu_order'   => ( $genaro_index + 1 ) * 10, // Gaps leave room for new ones in between.
+				'menu_order'   => $genaro_item['order'] ?? ( $genaro_index + 1 ) * 10, // Later projects set "order" to go in between.
 				'meta_input'   => $genaro_meta,
 			)
 		),

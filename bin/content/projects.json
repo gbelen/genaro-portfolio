@@ -169,7 +169,7 @@
 		"type": "Brand",
 		"partner": "With Berrywhale",
 		"layout": "card",
-		"text": "Websites for the insurer and its group, including Grupo Universal and AFI Universal."
+		"text": "Websites for the insurer and its group, including AFI Universal."
 	},
 	{
 		"name": "APAP",
@@ -318,5 +318,58 @@
 		"text": "Lets assistants such as Claude answer questions about a store. It only reads, so it can't change anything.",
 		"stack": "TypeScript, Model Context Protocol",
 		"content": "<!-- wp:group {\"className\":\"genaro-tools\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group genaro-tools\"><!-- wp:paragraph -->\n<p><strong>Its three tools</strong></p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><code>ventas_hoy</code> Sales, orders and average order for a day</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>buscar_pedido</code> Finds an order by number, name, email or phone</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><code>pedidos_pendientes</code> What to ship or confirm, oldest first</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
+	},
+	{
+		"name": "DAR",
+		"type": "Store",
+		"partner": "Made independently",
+		"layout": "card",
+		"order": 15,
+		"url": "https://dar.nu",
+		"text": "Cultural agency in Rotterdam. Its shop sells artworks, books and limited editions. WooCommerce.",
+		"image": "dar-shop.jpg",
+		"alt": "DAR online store"
+	},
+	{
+		"name": "The Reserve Resort",
+		"type": "Website",
+		"partner": "With Ogilvy",
+		"layout": "card",
+		"order": 65,
+		"url": "https://thereserveresort.com",
+		"text": "Fundemar campaign: an “all-inclusive resort” for corals and marine life, where people book a stay to donate.",
+		"image": "the-reserve-resort.jpg",
+		"alt": "The Reserve Resort website"
+	},
+	{
+		"name": "HB Travel",
+		"type": "Website",
+		"partner": "Made independently",
+		"layout": "card",
+		"order": 75,
+		"url": "https://hbtravelpr.com",
+		"text": "Travel wholesaler in Puerto Rico, with destinations, hotels, cruises and rate sheets.",
+		"image": "hb-travel.jpg",
+		"alt": "HB Travel website"
+	},
+	{
+		"name": "Asistencia Universal",
+		"type": "Website",
+		"partner": "With Berrywhale",
+		"layout": "card",
+		"order": 95,
+		"url": "https://asistenciauniversal.com.do",
+		"text": "Roadside, home and senior assistance company. I built the front end in HTML and CSS.",
+		"image": "asistencia-universal.jpg",
+		"alt": "Asistencia Universal website"
+	},
+	{
+		"name": "Grupo Universal",
+		"type": "Brand",
+		"partner": "With Berrywhale",
+		"layout": "card",
+		"order": 175,
+		"url": "https://www.universal.com.do",
+		"text": "Corporate site of the Dominican financial group. I built the front end in HTML and CSS."
 	}
 ]

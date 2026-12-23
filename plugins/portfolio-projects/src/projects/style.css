@@ -210,15 +210,23 @@
 	}
 }
 
-/* Three columns from the fifth card on; two or four look better in pairs. */
+/* Three columns for three cards, or from the fifth on; two or four look better in pairs. */
 @media (min-width: 960px) {
 
+	.pfp-cards:has(> :nth-child(3):last-child),
 	.pfp-cards:has(> :nth-child(5)) {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 
 /* An odd number in two columns: the first card takes the full row, so none is left alone. */
+@media (min-width: 600px) and (max-width: 959px) {
+
+	.pfp-cards > :first-child:nth-last-child(3) {
+		grid-column: 1 / -1;
+	}
+}
+
 @media (max-width: 959px) {
 
 	.pfp-cards:has(> :nth-child(5)) > :first-child:nth-last-child(odd) {
