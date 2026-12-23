@@ -34,6 +34,9 @@ add_action( 'wp_enqueue_scripts', 'genaro_enqueue_assets' );
 
 /**
  * Asks for the font early, so the title doesn't wait for the stylesheet to find it.
+ *
+ * @param array $resources Files the browser should fetch first.
+ * @return array
  */
 function genaro_preload_font( $resources ) {
 	$resources[] = array(

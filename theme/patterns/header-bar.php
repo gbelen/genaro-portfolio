@@ -28,7 +28,18 @@ $genaro_links = array(
 <div class="wp-block-group genaro-menu" id="site-menu">
 	<!-- wp:navigation {"overlayMenu":"never","ariaLabel":"Main"} -->
 <?php foreach ( $genaro_links as $genaro_anchor => $genaro_label ) : ?>
-		<!-- wp:navigation-link <?php echo wp_json_encode( array( 'label' => $genaro_label, 'url' => home_url( '/#' . $genaro_anchor ), 'kind' => 'custom' ), JSON_UNESCAPED_SLASHES ); ?> /-->
+		<!-- wp:navigation-link 
+		<?php
+		echo wp_json_encode(
+			array(
+				'label' => $genaro_label,
+				'url'   => home_url( '/#' . $genaro_anchor ),
+				'kind'  => 'custom',
+			),
+			JSON_UNESCAPED_SLASHES
+		);
+		?>
+								/-->
 <?php endforeach; ?>
 	<!-- /wp:navigation -->
 </div>

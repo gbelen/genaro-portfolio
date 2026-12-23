@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * @param string $layout feature, card or list to filter by size; wall for all of them.
  * @return WP_Post[]
  */
-function pfp_get_projects( $type, $layout ) {
+function genaro_pf_get_projects( $type, $layout ) {
 	$projects = get_posts(
 		array(
 			'post_type'   => 'project',
@@ -41,7 +41,7 @@ function pfp_get_projects( $type, $layout ) {
 	return array_values(
 		array_filter(
 			$projects,
-			static fn( $project ) => pfp_field( $project, 'layout' ) === $layout
+			static fn( $project ) => genaro_pf_field( $project, 'layout' ) === $layout
 		)
 	);
 }
@@ -53,7 +53,7 @@ function pfp_get_projects( $type, $layout ) {
  * @param string  $name    Field name without the "project_" prefix.
  * @return mixed
  */
-function pfp_field( $project, $name ) {
+function genaro_pf_field( $project, $name ) {
 	return get_post_meta( $project->ID, 'project_' . $name, true );
 }
 
@@ -63,7 +63,7 @@ function pfp_field( $project, $name ) {
  * @param WP_Post $project Project.
  * @return string
  */
-function pfp_partner( $project ) {
+function genaro_pf_partner( $project ) {
 	$terms = get_the_terms( $project, 'project_partner' );
 	return $terms && ! is_wp_error( $terms ) ? $terms[0]->name : '';
 }
@@ -75,7 +75,7 @@ function pfp_partner( $project ) {
  * @param string  $sizes   Value of the image "sizes" attribute.
  * @return string
  */
-function pfp_window( $project, $sizes ) {
+function genaro_pf_window( $project, $sizes ) {
 	$image = get_the_post_thumbnail(
 		$project,
 		'full',
@@ -88,9 +88,9 @@ function pfp_window( $project, $sizes ) {
 		return '';
 	}
 
-	$caption = pfp_field( $project, 'caption' );
+	$caption = genaro_pf_field( $project, 'caption' );
 	if ( ! $caption ) {
-		$caption = preg_replace( '/^www\./', '', (string) wp_parse_url( pfp_field( $project, 'url' ), PHP_URL_HOST ) );
+		$caption = preg_replace( '/^www\./', '', (string) wp_parse_url( genaro_pf_field( $project, 'url' ), PHP_URL_HOST ) );
 	}
 
 	return '<div class="pfp-window">'
@@ -105,11 +105,11 @@ function pfp_window( $project, $sizes ) {
  * @param WP_Post $project Project.
  * @return string
  */
-function pfp_render_feature( $project ) {
-	$url    = pfp_field( $project, 'url' );
-	$window = pfp_window( $project, '(min-width: 900px) 60vw, 90vw' );
+function genaro_pf_render_feature( $project ) {
+	$url    = genaro_pf_field( $project, 'url' );
+	$window = genaro_pf_window( $project, '(min-width: 900px) 60vw, 90vw' );
 	$phone  = wp_get_attachment_image(
-		pfp_field( $project, 'mobile_image' ),
+		genaro_pf_field( $project, 'mobile_image' ),
 		'full',
 		false,
 		array(
@@ -118,7 +118,7 @@ function pfp_render_feature( $project ) {
 			'sizes'   => '(min-width: 900px) 15vw, 22vw',
 		)
 	);
-	$label  = implode( '. ', array_filter( array( pfp_partner( $project ), pfp_field( $project, 'details' ) ) ) );
+	$label  = implode( '. ', array_filter( array( genaro_pf_partner( $project ), genaro_pf_field( $project, 'details' ) ) ) );
 
 	$html = '<article class="pfp-feature">';
 
@@ -140,7 +140,7 @@ function pfp_render_feature( $project ) {
 		. '<p>' . esc_html( $project->post_excerpt ) . '</p>';
 
 	if ( $url ) {
-		$text  = pfp_field( $project, 'link_text' );
+		$text  = genaro_pf_field( $project, 'link_text' );
 		$html .= sprintf(
 			'<a class="pfp-button" href="%1$s">%2$s</a>',
 			esc_url( $url ),
@@ -157,16 +157,16 @@ function pfp_render_feature( $project ) {
  * @param WP_Post $project Project.
  * @return string
  */
-function pfp_render_card( $project ) {
-	$url    = pfp_field( $project, 'url' );
-	$window = pfp_window( $project, '(min-width: 960px) 30vw, (min-width: 600px) 45vw, 90vw' );
+function genaro_pf_render_card( $project ) {
+	$url    = genaro_pf_field( $project, 'url' );
+	$window = genaro_pf_window( $project, '(min-width: 960px) 30vw, (min-width: 600px) 45vw, 90vw' );
 	$inner  = $window . '<strong class="pfp-card__name">' . esc_html( get_the_title( $project ) ) . '</strong>';
 
 	return sprintf(
 		'<li class="pfp-card%1$s">%2$s%3$s%4$s</li>',
 		$window ? '' : ' has-no-image',
 		$url ? '<a href="' . esc_url( $url ) . '">' . $inner . '</a>' : $inner,
-		pfp_partner( $project ) ? '<span class="pfp-label">' . esc_html( pfp_partner( $project ) ) . '</span>' : '',
+		genaro_pf_partner( $project ) ? '<span class="pfp-label">' . esc_html( genaro_pf_partner( $project ) ) . '</span>' : '',
 		$project->post_excerpt ? '<p>' . esc_html( $project->post_excerpt ) . '</p>' : ''
 	);
 }
@@ -177,13 +177,13 @@ function pfp_render_card( $project ) {
  * @param WP_Post[] $projects Projects.
  * @return string
  */
-function pfp_render_list( $projects ) {
+function genaro_pf_render_list( $projects ) {
 	$groups = array();
 	foreach ( $projects as $project ) {
 		$name = esc_html( get_the_title( $project ) );
-		$url  = pfp_field( $project, 'url' );
+		$url  = genaro_pf_field( $project, 'url' );
 
-		$groups[ pfp_partner( $project ) ][] = $url ? '<a href="' . esc_url( $url ) . '">' . $name . '</a>' : $name;
+		$groups[ genaro_pf_partner( $project ) ][] = $url ? '<a href="' . esc_url( $url ) . '">' . $name . '</a>' : $name;
 	}
 
 	$html = '';
@@ -201,12 +201,12 @@ function pfp_render_list( $projects ) {
  * @param WP_Post $project Project.
  * @return string
  */
-function pfp_render_wall( $project ) {
-	$is_large = 'feature' === pfp_field( $project, 'layout' );
-	$url      = pfp_field( $project, 'url' );
-	$details  = pfp_field( $project, 'details' );
-	$stack    = pfp_field( $project, 'stack' );
-	$icon     = wp_get_attachment_image( pfp_field( $project, 'icon' ), 'full', false, array( 'alt' => '' ) );
+function genaro_pf_render_wall( $project ) {
+	$is_large = 'feature' === genaro_pf_field( $project, 'layout' );
+	$url      = genaro_pf_field( $project, 'url' );
+	$details  = genaro_pf_field( $project, 'details' );
+	$stack    = genaro_pf_field( $project, 'stack' );
+	$icon     = wp_get_attachment_image( genaro_pf_field( $project, 'icon' ), 'full', false, array( 'alt' => '' ) );
 
 	if ( ! $icon ) {
 		$icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg>';
@@ -214,7 +214,7 @@ function pfp_render_wall( $project ) {
 
 	$link = '';
 	if ( $url ) {
-		$text = pfp_field( $project, 'link_text' );
+		$text = genaro_pf_field( $project, 'link_text' );
 		$link = sprintf(
 			'<a class="%1$s" href="%2$s">%3$s</a>',
 			$is_large ? 'pfp-button' : 'pfp-tile__link',
@@ -252,7 +252,7 @@ function pfp_render_wall( $project ) {
  * @param string $month Month as YYYY-MM.
  * @return float
  */
-function pfp_year_number( $month ) {
+function genaro_pf_year_number( $month ) {
 	if ( ! preg_match( '/^(\d{4})-(\d{2})$/', $month, $parts ) ) {
 		return (int) wp_date( 'Y' ) + (int) wp_date( 'z' ) / 365;
 	}

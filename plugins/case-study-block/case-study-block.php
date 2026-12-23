@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registers the case_study post type.
  */
-function csb_register_post_type() {
+function genaro_cs_register_post_type() {
 	register_post_type(
 		'case_study',
 		array(
@@ -53,7 +53,7 @@ function csb_register_post_type() {
 		)
 	);
 }
-add_action( 'init', 'csb_register_post_type' );
+add_action( 'init', 'genaro_cs_register_post_type' );
 
 /**
  * Registers the summary fields as post meta, exposed in the REST API so the block editor can edit them.
@@ -61,7 +61,7 @@ add_action( 'init', 'csb_register_post_type' );
  * Stored as meta (not block attributes) so the home page and /work/ can read them
  * without parsing the post content.
  */
-function csb_register_meta() {
+function genaro_cs_register_meta() {
 	$auth = static function () {
 		return current_user_can( 'edit_posts' );
 	};
@@ -125,22 +125,22 @@ function csb_register_meta() {
 		)
 	);
 }
-add_action( 'init', 'csb_register_meta' );
+add_action( 'init', 'genaro_cs_register_meta' );
 
 /**
  * On activation, register the post type and rebuild the rewrite rules so /work/ works right away.
  */
-function csb_activate() {
-	csb_register_post_type();
+function genaro_cs_activate() {
+	genaro_cs_register_post_type();
 	flush_rewrite_rules();
 }
-register_activation_hook( __FILE__, 'csb_activate' );
+register_activation_hook( __FILE__, 'genaro_cs_activate' );
 
 /**
  * On deactivation, remove the /work/ rules.
  */
-function csb_deactivate() {
+function genaro_cs_deactivate() {
 	unregister_post_type( 'case_study' );
 	flush_rewrite_rules();
 }
-register_deactivation_hook( __FILE__, 'csb_deactivate' );
+register_deactivation_hook( __FILE__, 'genaro_cs_deactivate' );

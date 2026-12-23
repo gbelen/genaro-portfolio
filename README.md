@@ -1,12 +1,11 @@
 # genaro.com.do: portfolio
 
-Source code for my portfolio site, **genaro.com.do**. It's a WordPress site built from scratch:
+Source code for my portfolio site, **genaro.com.do**. It's a WordPress site built from scratch, with no base theme and no page builder:
 
-- **Custom block theme** (Full Site Editing, `theme.json`); no base theme or page builder.
-- **Custom block plugin** for case studies, built with `@wordpress/scripts`.
-- **CI/CD with GitHub Actions**: linting and build on every push, deploy to my own Ubuntu VPS over SSH.
-
-> 🚧 Work in progress. This repository is being built step by step, in public.
+- **Block theme** with `theme.json`. Every text on the home page can be edited in the admin.
+- **Two dynamic blocks** (React in the editor, PHP on the page). *Projects* shows my stores, websites, brands and products from a custom post type, in four layouts. *Year bar* draws a job on a timeline that keeps growing until today.
+- **One command to rebuild the site**: a WP-CLI script turns an empty WordPress into this one, with its 34 projects and their images.
+- **GitHub Actions** on every push: code standards, a build, and a smoke test on a fresh WordPress.
 
 ## Stack
 
@@ -14,9 +13,9 @@ Source code for my portfolio site, **genaro.com.do**. It's a WordPress site buil
 | --- | --- |
 | CMS | WordPress, PHP 8.3 |
 | Local environment | [`@wordpress/env`](https://www.npmjs.com/package/@wordpress/env) (Docker) |
-| Front end | Block theme, `theme.json`, custom blocks (React) |
-| Quality | PHPCS (WordPress Coding Standards), ESLint |
-| Deploy | GitHub Actions → VPS (Caddy, PHP-FPM, MySQL) |
+| Front end | Block theme, `theme.json`, React blocks, plain CSS and JavaScript |
+| Quality | PHPCS (WordPress Coding Standards, PHPCompatibility), ESLint, Stylelint |
+| CI | GitHub Actions |
 
 ## Run it locally
 
@@ -24,8 +23,12 @@ Requirements: Docker Desktop and Node.js 22+.
 
 ```bash
 npm install
+npm run build
 npm run env:start
+npm run seed
 ```
+
+`npm run seed` creates what is missing and never touches content you already have. Add `-- --force` to overwrite the home page and the projects.
 
 The site runs at <http://localhost:8888> (admin at `/wp-admin`). To stop it:
 
@@ -35,13 +38,27 @@ npm run env:stop
 
 Port busy? Create a `.wp-env.override.json` file (it's git-ignored) with another port, e.g. `{ "port": 8890 }`.
 
+## Check the code
+
+```bash
+composer install
+composer lint       # PHP
+npm run lint:js
+npm run lint:css
+npm run check       # Smoke test. Another port: npm run check -- http://localhost:8890
+```
+
 ## Structure
 
 ```
-theme/                      Custom block theme (mounted as wp-content/themes/genaro)
-plugins/case-study-block/   Custom block plugin (planned)
-.github/workflows/          CI/CD pipelines (planned)
-.wp-env.json                Local environment (PHP 8.3, same as production)
+theme/                        Block theme (mounted as wp-content/themes/genaro)
+plugins/portfolio-projects/   Project post type, its editor panel and the two blocks
+plugins/case-study-block/     Case study post type (pages not published yet)
+bin/seed.sh                   Turns an empty WordPress into this site
+bin/check.sh                  Smoke test
+bin/content/                  Starting content: home page, projects and images
+.github/workflows/ci.yml      Checks that run on every push
+.wp-env.json                  Local environment
 ```
 
 ## License

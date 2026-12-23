@@ -5,8 +5,7 @@
 }
 
 .pfp-bar {
-	background:
-		repeating-linear-gradient(90deg, var(--pfp-line) 0 1px, transparent 1px var(--pfp-year));
+	background: repeating-linear-gradient(90deg, var(--pfp-line) 0 1px, transparent 1px var(--pfp-year));
 	border-right: 1px solid var(--pfp-line);
 	height: 20px;
 	position: relative;

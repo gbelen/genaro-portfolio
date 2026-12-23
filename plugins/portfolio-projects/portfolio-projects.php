@@ -25,7 +25,7 @@ require_once __DIR__ . '/includes/templates.php';
  * The title is the name, the excerpt is the description, the featured image is
  * the screenshot and "Order" sets the position.
  */
-function pfp_register_post_type() {
+function genaro_pf_register_post_type() {
 	register_post_type(
 		'project',
 		array(
@@ -49,14 +49,14 @@ function pfp_register_post_type() {
 		)
 	);
 }
-add_action( 'init', 'pfp_register_post_type' );
+add_action( 'init', 'genaro_pf_register_post_type' );
 
 /**
  * Registers the two ways to group projects.
  *
  * The name of a "Made with" term is the label visitors read, e.g. "With Ogilvy".
  */
-function pfp_register_taxonomies() {
+function genaro_pf_register_taxonomies() {
 	$common = array(
 		'public'            => false,
 		'show_ui'           => true,
@@ -93,19 +93,19 @@ function pfp_register_taxonomies() {
 		)
 	);
 }
-add_action( 'init', 'pfp_register_taxonomies' );
+add_action( 'init', 'genaro_pf_register_taxonomies' );
 
 /**
  * The extra fields of a project.
  *
  * @return array<string, array{type: string, description: string, sanitize: callable}>
  */
-function pfp_fields() {
+function genaro_pf_fields() {
 	return array(
 		'project_layout'       => array(
 			'type'        => 'string',
 			'description' => __( 'How much room it gets: feature, card or list.', 'portfolio-projects' ),
-			'sanitize'    => 'pfp_sanitize_layout',
+			'sanitize'    => 'genaro_pf_sanitize_layout',
 		),
 		'project_url'          => array(
 			'type'        => 'string',
@@ -151,15 +151,15 @@ function pfp_fields() {
  * @param mixed $value Raw value.
  * @return string
  */
-function pfp_sanitize_layout( $value ) {
+function genaro_pf_sanitize_layout( $value ) {
 	return in_array( $value, array( 'feature', 'card', 'list' ), true ) ? $value : 'card';
 }
 
 /**
  * Registers the fields as post meta, exposed in the REST API so the editor can change them.
  */
-function pfp_register_meta() {
-	foreach ( pfp_fields() as $key => $field ) {
+function genaro_pf_register_meta() {
+	foreach ( genaro_pf_fields() as $key => $field ) {
 		register_post_meta(
 			'project',
 			$key,
@@ -175,16 +175,16 @@ function pfp_register_meta() {
 		);
 	}
 }
-add_action( 'init', 'pfp_register_meta' );
+add_action( 'init', 'genaro_pf_register_meta' );
 
 /**
  * Registers the blocks from the compiled files (npm run build).
  */
-function pfp_register_blocks() {
+function genaro_pf_register_blocks() {
 	foreach ( array( 'projects', 'year-bar' ) as $name ) {
 		if ( file_exists( __DIR__ . "/build/$name/block.json" ) ) {
 			register_block_type( __DIR__ . "/build/$name" );
 		}
 	}
 }
-add_action( 'init', 'pfp_register_blocks' );
+add_action( 'init', 'genaro_pf_register_blocks' );
