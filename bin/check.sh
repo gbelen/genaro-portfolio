@@ -73,6 +73,11 @@ service_page /online-store-development/ /es/tiendas-online/ es
 service_page /website-speed-optimization/ /es/optimizacion-velocidad-web/ es
 service_page /wordpress-maintenance/ /es/mantenimiento-wordpress/ es
 
+# Privacy page, in both languages.
+for path in /privacy/ /es/privacidad/; do
+	check "$path opens, with one title" "200 1" "$(curl -sL -m 30 -w 'status:%{http_code}' "$url$path" | awk '/<h1/{n++} match($0,/status:[0-9]+/){s=substr($0,RSTART+7,3)} END{print s, n+0}')"
+done
+
 # Nobody should find the name used to log in.
 users="$(curl -sL -m 30 "$url/wp-sitemap.xml" | grep -c 'sitemap-users' || true)"
 check "sitemap without users" 0 "$users"

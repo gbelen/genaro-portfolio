@@ -780,6 +780,21 @@ a {
 	margin-block: 0;
 }
 
+.genaro-footer__legal {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 16px;
+	gap: 0 28px;
+	margin-top: 8px;
+}
+
+.genaro-footer__legal a {
+	color: inherit;
+	padding-block: 9px;
+	text-underline-offset: 4px;
+}
+
 .genaro-footer h2 {
 	max-width: 20ch;
 }

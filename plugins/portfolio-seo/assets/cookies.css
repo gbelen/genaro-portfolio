@@ -27,7 +27,7 @@
 	display: grid;
 	gap: 10px;
 	grid-template-columns: 1fr 1fr;
-	margin-top: 16px;
+	margin-top: 8px;
 }
 
 /* Both answers look the same: neither is pushed. */
@@ -57,16 +57,18 @@
 	border: 0;
 	color: inherit;
 	cursor: pointer;
-	display: block;
 	font: inherit;
-	font-size: 16px;
-	margin-top: 32px;
 	min-height: 44px;
 	padding: 0;
-	text-align: start;
 	text-decoration: underline;
 	text-underline-offset: 4px;
-	width: 100%;
+}
+
+.genaro-cookies .genaro-privacy-link {
+	color: inherit;
+	display: inline-block;
+	padding-block: 8px;
+	text-underline-offset: 4px;
 }
 
 @media print {

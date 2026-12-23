@@ -92,3 +92,8 @@ if [ "$force" = "--force" ]; then
 else
 	wp eval-file wp-content/seed/services.php < /dev/null
 fi
+if [ "$force" = "--force" ]; then
+	wp eval-file wp-content/seed/privacy.php force < /dev/null
+else
+	wp eval-file wp-content/seed/privacy.php < /dev/null
+fi

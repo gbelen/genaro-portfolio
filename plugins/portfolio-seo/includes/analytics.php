@@ -135,6 +135,23 @@ function genaro_seo_analytics() {
 add_action( 'wp_enqueue_scripts', 'genaro_seo_analytics' );
 
 /**
+ * Link to the privacy page chosen in Settings > Privacy, in the language of the page.
+ *
+ * @return string HTML, or an empty string without a published page.
+ */
+function genaro_seo_privacy_link() {
+	$id = (int) get_option( 'wp_page_for_privacy_policy' );
+	if ( $id && function_exists( 'pll_get_post' ) ) {
+		$translated = (int) pll_get_post( $id );
+		$id         = $translated ? $translated : $id;
+	}
+	if ( ! $id || 'publish' !== get_post_status( $id ) ) {
+		return '';
+	}
+	return sprintf( '<a class="genaro-privacy-link" href="%1$s">%2$s</a>', esc_url( get_permalink( $id ) ), esc_html( get_the_title( $id ) ) );
+}
+
+/**
  * Prints the notice. It stays hidden until the script knows there is no answer yet.
  */
 function genaro_seo_cookie_notice() {
@@ -142,8 +159,9 @@ function genaro_seo_cookie_notice() {
 		return;
 	}
 	printf(
-		'<div id="genaro-cookies" class="genaro-cookies" role="region" aria-label="Cookies" hidden><p>%1$s</p><div class="genaro-cookies__buttons"><button type="button" value="no">%2$s</button><button type="button" value="yes">%3$s</button></div></div>',
+		'<div id="genaro-cookies" class="genaro-cookies" role="region" aria-label="Cookies" hidden><p>%1$s</p>%2$s<div class="genaro-cookies__buttons"><button type="button" value="no">%3$s</button><button type="button" value="yes">%4$s</button></div></div>',
 		esc_html( genaro_seo_cookie_text( 'text' ) ),
+		genaro_seo_privacy_link(), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped there.
 		esc_html( genaro_seo_cookie_text( 'decline' ) ),
 		esc_html( genaro_seo_cookie_text( 'accept' ) )
 	);
@@ -151,17 +169,17 @@ function genaro_seo_cookie_notice() {
 add_action( 'wp_body_open', 'genaro_seo_cookie_notice' ); // First in the page, so the keyboard reaches it first.
 
 /**
- * Adds to the footer the button that opens the notice again, to change the answer.
+ * Adds to the footer the privacy page and the button that opens the notice again.
  *
  * @param string $html Template part.
  * @return string
  */
-function genaro_seo_cookie_settings( $html ) {
-	$end = strrpos( $html, '</footer>' );
-	if ( false === $end || ! genaro_seo_analytics_on() ) {
-		return $html;
+function genaro_seo_footer_links( $html ) {
+	$end   = strrpos( $html, '</footer>' );
+	$links = genaro_seo_privacy_link();
+	if ( genaro_seo_analytics_on() ) {
+		$links .= '<button type="button" class="genaro-cookies-open">' . esc_html( genaro_seo_cookie_text( 'settings' ) ) . '</button>';
 	}
-	$button = '<button type="button" class="genaro-cookies-open">' . esc_html( genaro_seo_cookie_text( 'settings' ) ) . '</button>';
-	return substr_replace( $html, $button, $end, 0 );
+	return false === $end || ! $links ? $html : substr_replace( $html, '<div class="genaro-footer__legal">' . $links . '</div>', $end, 0 );
 }
-add_filter( 'render_block_core/template-part', 'genaro_seo_cookie_settings' );
+add_filter( 'render_block_core/template-part', 'genaro_seo_footer_links' );
