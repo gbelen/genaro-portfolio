@@ -61,6 +61,17 @@ Unzip it in the WordPress folder, install Polylang, activate the plugins and run
 
 To update a site that is already running, copy `dist/genaro-update.tar.gz` and `dist/update-server.sh` to the server and run the script. It keeps the texts edited in the admin.
 
+### Automatic deploys
+
+Every push to `main` that passes CI publishes the theme and the plugins on genaro.com.do.
+
+- The key kept in GitHub belongs to a user that can only run [one script](bin/deploy/deploy-genaro) on the server.
+- The package is unpacked as the user of the site, and its PHP is checked before anything changes.
+- If the site does not answer well afterwards, the previous version comes back and the run fails.
+- Texts, images and the database are never touched: they are edited in the admin.
+
+`bin/deploy/setup.sh` sets it up once: server user, key and GitHub secrets.
+
 ## Structure
 
 ```

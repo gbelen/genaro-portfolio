@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+#
+# Lives on the server as /usr/local/sbin/deploy-genaro. GitHub Actions sends the package here
+# through SSH, and this is the only thing its key can run.
+#
+# Replaces the theme and the plugins of this repository. Texts, images and the database are not
+# touched. If the site does not answer well afterwards, the previous version comes back.
+
+set -euo pipefail
+
+site="${SITE:-/var/www/genarocom}"
+domain="${DOMAIN:-genaro.com.do}"
+backups="${BACKUPS:-/var/backups/genaro}"
+parts="themes/genaro plugins/case-study-block plugins/portfolio-projects plugins/portfolio-seo"
+
+stop() { echo "STOP: $1 Nothing was changed." >&2; exit 1; }
+
+[ "$(id -u)" = 0 ] || stop "It must run as root."
+[ -f "$site/wp-config.php" ] || stop "There is no WordPress in $site."
+exec 9> "${LOCK:-/run/lock/deploy-genaro.lock}"
+flock -n 9 || stop "Another deploy is running."
+
+owner="$(stat -c '%U' "$site/wp-config.php")"
+[ "$owner" != root ] || stop "The site belongs to root."
+as_owner() { su -s /bin/bash "$owner" -c "$1"; }
+
+# Hidden folder next to the final one, so the change is instant. Caddy does not serve it.
+new="$(mktemp -d "$site/wp-content/.deploy-XXXXXX")"
+trap 'rm -rf "${new:?}"' EXIT
+chown "$owner:" "$new"
+
+# Unpacked as the user of the site, never as root. At most 50 MB.
+head -c 52428800 | as_owner "umask 022; tar xzf - -C '$new' wp-content/themes wp-content/plugins" || stop "The package could not be read."
+for part in $parts; do
+	[ -d "$new/wp-content/$part" ] && [ ! -L "$new/wp-content/$part" ] || stop "The package has no $part."
+done
+[ -z "$(find "$new" -type l -print -quit)" ] || stop "The package has links."
+as_owner "find '$new' -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null" || stop "There is a PHP error in the package."
+
+answers() {
+	local path body
+	for path in / /es/; do
+		body="$(curl -sk -m 20 --resolve "$domain:443:127.0.0.1" -w '\nstatus:%{http_code}' "https://$domain$path" || true)"
+		[[ "$body" == *"status:200" && "$body" == *"/themes/genaro/"* && "$body" == *"</html>"* ]] || return 1
+	done
+}
+wait_for_site() { local i; for i in 1 2 3 4 5; do sleep "${PAUSE:-3}"; answers && return 0; done; return 1; }
+
+answers || stop "The site was already failing before the deploy."
+
+backup="$backups/$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$backup/themes" "$backup/plugins"
+chmod 700 "$backups"
+
+restore() {
+	local part
+	for part in $parts; do
+		[ -e "$backup/$part" ] || continue
+		[ ! -e "$site/wp-content/$part" ] || mv "$site/wp-content/$part" "$new/failed-$(basename "$part")"
+		mv "$backup/$part" "$site/wp-content/$part"
+	done
+}
+trap 'restore; rm -rf "${new:?}"; echo "FAILED: the previous version is back." >&2; exit 1' ERR
+
+for part in $parts; do
+	[ ! -e "$site/wp-content/$part" ] || mv "$site/wp-content/$part" "$backup/$part"
+	mv "$new/wp-content/$part" "$site/wp-content/$part"
+done
+wait_for_site
+
+trap - ERR
+# Keeps the last five versions made by this script.
+find "$backups" -mindepth 1 -maxdepth 1 -type d -name '20??????-??????' | sort -r | tail -n +6 | while read -r old; do
+	rm -rf "${old:?}"
+done
+echo "DONE: $domain updated. Previous version: $backup"

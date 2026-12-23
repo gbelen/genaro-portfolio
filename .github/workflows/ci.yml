@@ -9,10 +9,11 @@ on:
 permissions:
   contents: read
 
-# A new push cancels the previous run of the same branch.
+# In a pull request, a new push cancels the previous run. In main they wait for each other, so a
+# deploy is never cut in half.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   php:
@@ -58,3 +59,37 @@ jobs:
       - run: npm run env:start
       - run: npm run seed
       - run: npm run check
+
+  # Only from main, and only if everything above passed. Set up once with bin/deploy/setup.sh.
+  deploy:
+    name: Publish on genaro.com.do
+    needs: [ php, js-css, site ]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://genaro.com.do
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run package
+      - name: Send the package to the server
+        env:
+          KEY: ${{ secrets.DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          SERVER: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -p "$PORT" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes \
+            "deploy-genaro@$SERVER" < dist/genaro-update.tar.gz
+      - name: Check the public site
+        run: bin/check.sh https://genaro.com.do
