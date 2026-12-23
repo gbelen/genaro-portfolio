@@ -1,0 +1,247 @@
+<?php
+/**
+ * Reads projects and turns each one into HTML.
+ *
+ * @package PortfolioProjects
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Projects of one type, in the order set in the admin.
+ *
+ * @param string $type   Slug of the project type.
+ * @param string $layout feature, card or list to filter by size; wall for all of them.
+ * @return WP_Post[]
+ */
+function pfp_get_projects( $type, $layout ) {
+	$projects = get_posts(
+		array(
+			'post_type'   => 'project',
+			'numberposts' => 100,
+			'orderby'     => array(
+				'menu_order' => 'ASC',
+				'title'      => 'ASC',
+			),
+			'tax_query'   => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- A few dozen posts.
+				array(
+					'taxonomy' => 'project_type',
+					'field'    => 'slug',
+					'terms'    => $type,
+				),
+			),
+		)
+	);
+
+	if ( 'wall' === $layout ) {
+		return $projects;
+	}
+
+	// Filtered here and not in the query: a project saved with the default size has no meta row to find.
+	return array_values(
+		array_filter(
+			$projects,
+			static fn( $project ) => pfp_field( $project, 'layout' ) === $layout
+		)
+	);
+}
+
+/**
+ * One field of a project.
+ *
+ * @param WP_Post $project Project.
+ * @param string  $name    Field name without the "project_" prefix.
+ * @return mixed
+ */
+function pfp_field( $project, $name ) {
+	return get_post_meta( $project->ID, 'project_' . $name, true );
+}
+
+/**
+ * Who it was made with, e.g. "With Ogilvy".
+ *
+ * @param WP_Post $project Project.
+ * @return string
+ */
+function pfp_partner( $project ) {
+	$terms = get_the_terms( $project, 'project_partner' );
+	return $terms && ! is_wp_error( $terms ) ? $terms[0]->name : '';
+}
+
+/**
+ * Screenshot inside a small browser window. Empty if the project has no image.
+ *
+ * @param WP_Post $project Project.
+ * @param string  $sizes   Value of the image "sizes" attribute.
+ * @return string
+ */
+function pfp_window( $project, $sizes ) {
+	$image = get_the_post_thumbnail(
+		$project,
+		'full',
+		array(
+			'loading' => 'lazy',
+			'sizes'   => $sizes,
+		)
+	);
+	if ( ! $image ) {
+		return '';
+	}
+
+	$caption = pfp_field( $project, 'caption' );
+	if ( ! $caption ) {
+		$caption = preg_replace( '/^www\./', '', (string) wp_parse_url( pfp_field( $project, 'url' ), PHP_URL_HOST ) );
+	}
+
+	return '<div class="pfp-window">'
+		. ( $caption ? '<span class="pfp-window__bar">' . esc_html( $caption ) . '</span>' : '' )
+		. $image
+		. '</div>';
+}
+
+/**
+ * Large project: screenshot on one side and text on the other.
+ *
+ * @param WP_Post $project Project.
+ * @return string
+ */
+function pfp_render_feature( $project ) {
+	$url    = pfp_field( $project, 'url' );
+	$window = pfp_window( $project, '(min-width: 900px) 60vw, 90vw' );
+	$phone  = wp_get_attachment_image(
+		pfp_field( $project, 'mobile_image' ),
+		'full',
+		false,
+		array(
+			'class'   => 'pfp-feature__phone',
+			'loading' => 'lazy',
+			'sizes'   => '(min-width: 900px) 15vw, 22vw',
+		)
+	);
+	$label  = implode( '. ', array_filter( array( pfp_partner( $project ), pfp_field( $project, 'details' ) ) ) );
+
+	$html = '<article class="pfp-feature">';
+
+	if ( $url ) {
+		$html .= sprintf(
+			'<a class="pfp-feature__media" href="%1$s" aria-label="%2$s">%3$s</a>',
+			esc_url( $url ),
+			/* translators: %s: project name. */
+			esc_attr( sprintf( __( 'Visit %s', 'portfolio-projects' ), get_the_title( $project ) ) ),
+			$window . $phone
+		);
+	} else {
+		$html .= sprintf( '<div class="pfp-feature__media%1$s">%2$s</div>', $phone ? ' has-phone' : '', $window . $phone );
+	}
+
+	$html .= '<div class="pfp-feature__text">'
+		. '<h3 class="pfp-feature__name">' . esc_html( get_the_title( $project ) ) . '</h3>'
+		. ( $label ? '<p class="pfp-label">' . esc_html( $label ) . '</p>' : '' )
+		. '<p>' . esc_html( $project->post_excerpt ) . '</p>';
+
+	if ( $url ) {
+		$text  = pfp_field( $project, 'link_text' );
+		$html .= sprintf(
+			'<a class="pfp-button" href="%1$s">%2$s</a>',
+			esc_url( $url ),
+			esc_html( $text ? $text : __( 'Visit website', 'portfolio-projects' ) )
+		);
+	}
+
+	return $html . '</div></article>';
+}
+
+/**
+ * Card: small screenshot, name, label and one sentence.
+ *
+ * @param WP_Post $project Project.
+ * @return string
+ */
+function pfp_render_card( $project ) {
+	$url    = pfp_field( $project, 'url' );
+	$window = pfp_window( $project, '(min-width: 960px) 30vw, (min-width: 600px) 45vw, 90vw' );
+	$inner  = $window . '<strong class="pfp-card__name">' . esc_html( get_the_title( $project ) ) . '</strong>';
+
+	return sprintf(
+		'<li class="pfp-card%1$s">%2$s%3$s%4$s</li>',
+		$window ? '' : ' has-no-image',
+		$url ? '<a href="' . esc_url( $url ) . '">' . $inner . '</a>' : $inner,
+		pfp_partner( $project ) ? '<span class="pfp-label">' . esc_html( pfp_partner( $project ) ) . '</span>' : '',
+		$project->post_excerpt ? '<p>' . esc_html( $project->post_excerpt ) . '</p>' : ''
+	);
+}
+
+/**
+ * Names only, grouped by who they were made with.
+ *
+ * @param WP_Post[] $projects Projects.
+ * @return string
+ */
+function pfp_render_list( $projects ) {
+	$groups = array();
+	foreach ( $projects as $project ) {
+		$name = esc_html( get_the_title( $project ) );
+		$url  = pfp_field( $project, 'url' );
+
+		$groups[ pfp_partner( $project ) ][] = $url ? '<a href="' . esc_url( $url ) . '">' . $name . '</a>' : $name;
+	}
+
+	$html = '';
+	foreach ( $groups as $partner => $names ) {
+		$html .= '<div><dt>' . esc_html( $partner ) . '</dt><dd>' . implode( ', ', $names ) . '</dd></div>';
+	}
+	return $html;
+}
+
+/**
+ * Product tile: logo, name, what it is, technologies and a picture.
+ *
+ * Without a screenshot, the content written in the editor takes its place.
+ *
+ * @param WP_Post $project Project.
+ * @return string
+ */
+function pfp_render_wall( $project ) {
+	$is_large = 'feature' === pfp_field( $project, 'layout' );
+	$url      = pfp_field( $project, 'url' );
+	$details  = pfp_field( $project, 'details' );
+	$stack    = pfp_field( $project, 'stack' );
+	$icon     = wp_get_attachment_image( pfp_field( $project, 'icon' ), 'full', false, array( 'alt' => '' ) );
+
+	if ( ! $icon ) {
+		$icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l6 6-6 6M12 18h8"/></svg>';
+	}
+
+	$link = '';
+	if ( $url ) {
+		$text = pfp_field( $project, 'link_text' );
+		$link = sprintf(
+			'<a class="%1$s" href="%2$s">%3$s</a>',
+			$is_large ? 'pfp-button' : 'pfp-tile__link',
+			esc_url( $url ),
+			esc_html( $text ? $text : __( 'Visit website', 'portfolio-projects' ) )
+		);
+	}
+
+	$picture = get_the_post_thumbnail(
+		$project,
+		'full',
+		array(
+			'loading' => 'lazy',
+			'sizes'   => $is_large ? '(min-width: 760px) 50vw, 90vw' : '(min-width: 760px) 40vw, 90vw',
+		)
+	);
+	if ( ! $picture ) {
+		$picture = do_blocks( $project->post_content );
+	}
+
+	return sprintf( '<li class="pfp-tile%1$s" id="project-%2$s">', $is_large ? ' is-large' : '', esc_attr( $project->post_name ) )
+		. '<div class="pfp-tile__text"><span class="pfp-tile__icon">' . $icon . '</span>'
+		. '<h3 class="pfp-tile__name">' . esc_html( get_the_title( $project ) ) . '</h3>'
+		. ( $details ? '<p class="pfp-tile__kind">' . esc_html( $details ) . '</p>' : '' )
+		. '<p>' . esc_html( $project->post_excerpt ) . '</p>'
+		. ( $stack ? '<p class="pfp-tile__stack">' . esc_html( $stack ) . '</p>' : '' )
+		. $link . '</div>'
+		. ( $picture ? '<div class="pfp-tile__picture">' . $picture . '</div>' : '' )
+		. '</li>';
+}

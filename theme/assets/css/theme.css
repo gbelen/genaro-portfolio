@@ -11,6 +11,7 @@
 }
 
 @media (min-width: 900px) {
+
 	:root {
 		--genaro-bar: 76px;
 	}
@@ -21,6 +22,7 @@ html {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+
 	html {
 		scroll-behavior: smooth;
 	}
@@ -104,6 +106,7 @@ a {
 
 /* Phones and tablets: three lines that turn into an X; the menu slides in from the left. */
 @media (max-width: 899px) {
+
 	.genaro-toggle {
 		background: none;
 		border: 0;
@@ -190,6 +193,7 @@ a {
 }
 
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+
 	.genaro-toggle,
 	.genaro-toggle span {
 		transition: color 0.3s, transform 0.3s, opacity 0.15s;
@@ -206,6 +210,7 @@ a {
 
 /* The admin bar scrolls away on small phones, so the header goes to the very top. */
 @media (max-width: 600px) {
+
 	.genaro-header {
 		top: 0;
 	}
@@ -214,7 +219,7 @@ a {
 /* ---------- Hero: fills the first screen ---------- */
 
 .genaro-hero {
-	background: var(--wp--preset--color--lavender) url("../images/mark.svg") no-repeat right -6vw top 0 / min(56vw, 760px);
+	background: var(--wp--preset--color--lavender) url(../images/mark.svg) no-repeat right -6vw top 0 / min(56vw, 760px);
 	display: flex;
 	flex-direction: column;
 	min-height: calc(100vh - var(--genaro-bar) - var(--wp-admin--admin-bar--height, 0px));
@@ -248,6 +253,7 @@ a {
 }
 
 @media (min-width: 900px) {
+
 	.genaro-hero__row {
 		grid-template-columns: 7fr 4fr;
 	}
@@ -275,11 +281,12 @@ a {
 	background: var(--wp--preset--color--primary);
 	content: "";
 	height: 28px;
-	mask: url("../images/arrow-down.svg") center / contain no-repeat;
+	mask: url(../images/arrow-down.svg) center / contain no-repeat;
 	width: 28px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+
 	.genaro-hero__down a::after {
 		animation: genaro-down 1.8s ease-in-out infinite;
 	}
@@ -290,6 +297,7 @@ a {
 }
 
 @keyframes genaro-down {
+
 	0%,
 	100% {
 		transform: translateY(-3px);
@@ -297,6 +305,117 @@ a {
 
 	50% {
 		transform: translateY(7px);
+	}
+}
+
+/* ---------- Home sections ---------- */
+
+.genaro-section {
+	padding: clamp(56px, 8vw, 112px) var(--genaro-gutter);
+}
+
+/* Doubled class: wins over the block gap that WordPress adds between blocks. */
+.genaro-section.genaro-section > * {
+	margin-block: clamp(48px, 6vw, 80px) 0;
+}
+
+.genaro-section.genaro-section > :first-child {
+	margin-top: 0;
+}
+
+.genaro-section.genaro-section > h3 {
+	font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+	line-height: 1.1;
+	margin-top: clamp(56px, 7vw, 96px);
+}
+
+.genaro-section.genaro-section > h3 + * {
+	margin-top: 28px;
+}
+
+.genaro-section.genaro-section > .genaro-note {
+	margin-top: 12px;
+	max-width: 62ch;
+}
+
+.genaro-section.has-contrast-background-color :is(.genaro-head, .genaro-note) {
+	--genaro-quiet: #d5d6ea;
+}
+
+.genaro-head p,
+.genaro-note {
+	color: var(--genaro-quiet, inherit);
+}
+
+.genaro-section.has-contrast-background-color :focus-visible {
+	outline-color: var(--wp--preset--color--base);
+}
+
+.genaro-head {
+	display: grid;
+	gap: 20px 56px;
+}
+
+.genaro-head.genaro-head > * {
+	margin-block: 0;
+}
+
+@media (min-width: 900px) {
+
+	.genaro-head {
+		align-items: end;
+		grid-template-columns: 7fr 5fr;
+	}
+}
+
+/* Steps: rows on phones, columns on larger screens. */
+.genaro-steps {
+	display: grid;
+}
+
+.genaro-steps.genaro-steps > .genaro-step {
+	border-top: 2px solid currentcolor;
+	display: grid;
+	gap: 16px;
+	grid-template-columns: 104px 1fr;
+	margin-block: 0;
+	padding-block: 14px;
+}
+
+.genaro-step.genaro-step > * {
+	margin-block: 0;
+}
+
+.genaro-step h4 {
+	font-size: 1.125rem;
+	letter-spacing: 0;
+	line-height: 1.25;
+}
+
+@media (min-width: 600px) {
+
+	.genaro-steps {
+		gap: 26px 28px;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.genaro-steps.genaro-steps > .genaro-step {
+		align-content: start;
+		border-top-width: 4px;
+		gap: 4px;
+		grid-template-columns: 1fr;
+		padding-block: 16px 0;
+	}
+
+	.genaro-step h4 {
+		font-size: 1.3125rem;
+	}
+}
+
+@media (min-width: 1000px) {
+
+	.genaro-steps {
+		grid-template-columns: repeat(5, minmax(0, 1fr));
 	}
 }
 

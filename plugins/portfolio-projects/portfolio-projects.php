@@ -3,7 +3,7 @@
  * Plugin Name:       Portfolio Projects
  * Plugin URI:        https://github.com/gbelen/genaro-portfolio
  * Description:       Stores, websites, brands and products shown on the home page. Content lives in a plugin so it survives a theme change.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Genaro Heredia Belen
@@ -15,6 +15,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/includes/templates.php';
 
 /**
  * Registers the project post type.
@@ -174,3 +176,13 @@ function pfp_register_meta() {
 	}
 }
 add_action( 'init', 'pfp_register_meta' );
+
+/**
+ * Registers the Projects block from the compiled files (npm run build).
+ */
+function pfp_register_block() {
+	if ( file_exists( __DIR__ . '/build/projects/block.json' ) ) {
+		register_block_type( __DIR__ . '/build/projects' );
+	}
+}
+add_action( 'init', 'pfp_register_block' );

@@ -9,7 +9,9 @@
 		return;
 	}
 
-	const rest = document.querySelectorAll( '.genaro-logo, main, .genaro-footer' );
+	const rest = document.querySelectorAll(
+		'.genaro-logo, main, .genaro-footer'
+	);
 	const isOpen = () => header.classList.contains( 'is-open' );
 
 	function setOpen( open ) {
@@ -30,10 +32,13 @@
 			toggle.focus();
 		}
 	} );
-	window.matchMedia( '(min-width: 900px)' ).addEventListener( 'change', () => setOpen( false ) );
+	window
+		.matchMedia( '(min-width: 900px)' )
+		.addEventListener( 'change', () => setOpen( false ) );
 
 	// Shadow under the bar once the page moves.
-	const onScroll = () => header.classList.toggle( 'is-scrolled', window.scrollY > 8 );
+	const onScroll = () =>
+		header.classList.toggle( 'is-scrolled', window.scrollY > 8 );
 	window.addEventListener( 'scroll', onScroll, { passive: true } );
 	onScroll();
 } )();
