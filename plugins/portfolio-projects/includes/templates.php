@@ -194,7 +194,8 @@ function genaro_pf_render_list( $projects ) {
 /**
  * Product tile: logo, name, what it is, technologies and a picture.
  *
- * Without a screenshot, the content written in the editor takes its place.
+ * Without a screenshot, the content written in the editor takes its place. With one, a large
+ * tile shows that content below.
  *
  * @param WP_Post $project Project.
  * @return string
@@ -249,8 +250,14 @@ function genaro_pf_render_wall( $project ) {
 			'sizes'   => $is_large ? '(min-width: 760px) 50vw, 90vw' : '(min-width: 760px) 40vw, 90vw',
 		)
 	);
+	$content = $project->post_content ? do_blocks( $project->post_content ) : '';
+	$content = str_replace( '<img ', '<img loading="lazy" ', $content ); // Always far from the top of the page.
+	$content = wp_filter_content_tags( $content );
+	$more    = '';
 	if ( ! $picture ) {
-		$picture = do_blocks( $project->post_content );
+		$picture = $content;
+	} elseif ( $is_large ) {
+		$more = $content;
 	}
 
 	return sprintf( '<li class="pfp-tile%1$s" id="project-%2$s">', $is_large ? ' is-large' : '', esc_attr( genaro_pf_slug( $project ) ) )
@@ -261,6 +268,7 @@ function genaro_pf_render_wall( $project ) {
 		. ( $stack ? '<p class="pfp-tile__stack">' . esc_html( $stack ) . '</p>' : '' )
 		. $link . '</div>'
 		. ( $picture ? '<div class="pfp-tile__picture">' . $picture . '</div>' : '' )
+		. ( $more ? '<div class="pfp-tile__more">' . $more . '</div>' : '' )
 		. '</li>';
 }
 

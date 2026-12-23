@@ -399,7 +399,56 @@
 	width: 100%;
 }
 
+.genaro-apps {
+	border-top: 1px solid rgb(255 255 255 / 30%);
+	display: grid;
+	gap: 32px 48px;
+	padding-top: 32px;
+}
+
+.genaro-app {
+	align-content: center;
+	column-gap: 24px;
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+	margin: 0 !important; /* The editor adds a margin between groups. */
+	row-gap: 12px;
+}
+
+.genaro-app > .wp-block-image {
+	align-self: center;
+	grid-row: 1 / span 2;
+	margin: 0;
+	max-width: 230px;
+}
+
+.genaro-app .wp-block-image img {
+	border-radius: 18px;
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
+.genaro-app > h4 {
+	align-self: end;
+	color: inherit;
+	font-size: clamp(1.25rem, 2vw, 1.625rem);
+	margin: 0;
+}
+
+.genaro-app > p {
+	margin: 0;
+}
+
 @media (min-width: 760px) {
+
+	.pfp-tile__more {
+		grid-column: 1 / -1;
+	}
+
+	.genaro-apps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 
 	.pfp-walls {
 		grid-template-columns: repeat(6, minmax(0, 1fr));

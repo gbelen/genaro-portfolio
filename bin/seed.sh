@@ -97,3 +97,6 @@ if [ "$force" = "--force" ]; then
 else
 	wp eval-file wp-content/seed/privacy.php < /dev/null
 fi
+
+# After the translations: it completes both versions of ProntoShop.
+wp eval-file wp-content/seed/apps.php < /dev/null

@@ -252,7 +252,7 @@
 		"layout": "feature",
 		"details": "Sales platform for WhatsApp",
 		"text": "Small businesses share a catalog and take orders, payments and deliveries from one place.",
-		"stack": "Laravel, React, MySQL",
+		"stack": "Laravel, React, React Native, MySQL",
 		"url": "https://prontoshop.do",
 		"link_text": "Visit prontoshop.do",
 		"image": "prontoshop.jpg",
