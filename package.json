@@ -7,7 +7,8 @@
   "author": "Genaro Heredia Belen",
   "scripts": {
     "env:start": "wp-env start",
-    "env:stop": "wp-env stop"
+    "env:stop": "wp-env stop",
+    "wp": "wp-env run cli wp"
   },
   "devDependencies": {
     "@wordpress/env": "^12.2.0"
