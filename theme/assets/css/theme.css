@@ -419,6 +419,223 @@ a {
 	}
 }
 
+/* ---------- Services ---------- */
+
+/* Inside these groups, the gap comes from the grid. */
+:is(.genaro-split, .genaro-services, .genaro-speed, .genaro-score) > *,
+:is(.genaro-jobs, .genaro-job, .genaro-job__who, .genaro-job__did) > *,
+:is(.genaro-core, .genaro-core > .wp-block-group, .genaro-stack) > * {
+	margin-block: 0;
+}
+
+.genaro-split {
+	display: grid;
+	gap: 40px 56px;
+}
+
+.genaro-speed {
+	align-content: start;
+	display: grid;
+	gap: 18px;
+	padding: clamp(24px, 3.4vw, 44px);
+}
+
+.genaro-speed h3,
+.genaro-core h3 {
+	font-size: clamp(1.625rem, 3vw, 2.375rem);
+}
+
+.genaro-score {
+	display: grid;
+	gap: 12px;
+	padding-top: 28px;
+}
+
+.genaro-score > p {
+	font-weight: 600;
+}
+
+/* Each bar is as wide as its score. */
+.genaro-score__before,
+.genaro-score__after {
+	align-items: center;
+	background: #5563b8;
+	display: flex;
+	justify-content: space-between;
+	padding: 10px 16px;
+	width: 70%;
+}
+
+.genaro-score__after {
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--contrast);
+	width: 95%;
+}
+
+.genaro-score strong {
+	font-size: clamp(2rem, 4.4vw, 3.5rem);
+	font-weight: 800;
+	line-height: 1;
+}
+
+.genaro-services {
+	align-content: start;
+	display: grid;
+	gap: 28px 40px;
+}
+
+.genaro-services > .wp-block-group,
+.genaro-stack > .wp-block-group {
+	border-top: 2px solid currentcolor;
+	padding-top: 16px;
+}
+
+.genaro-services h3,
+.genaro-stack h3 {
+	font-size: 1.3125rem;
+	letter-spacing: 0;
+	line-height: 1.25;
+}
+
+:is(.genaro-services, .genaro-stack) .wp-block-group > * {
+	margin-block: 4px 0;
+}
+
+:is(.genaro-services, .genaro-stack) .wp-block-group > :first-child {
+	margin-top: 0;
+}
+
+.genaro-section.genaro-section > .genaro-ask {
+	font-size: clamp(1.25rem, 2.3vw, 1.8125rem);
+	font-weight: 600;
+	line-height: 1.3;
+	margin-top: clamp(36px, 4vw, 56px);
+}
+
+@media (min-width: 600px) {
+
+	.genaro-services {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (min-width: 960px) {
+
+	.genaro-split {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+
+	.genaro-speed {
+		align-content: stretch;
+		grid-template-rows: auto auto 1fr;
+	}
+
+	.genaro-score {
+		align-self: end;
+	}
+}
+
+/* ---------- Career ---------- */
+
+.genaro-section.genaro-section > .genaro-jobs {
+	margin-top: 36px;
+}
+
+.genaro-job {
+	border-top: 2px solid currentcolor;
+	display: grid;
+	gap: 18px 40px;
+	padding-block: 26px 32px;
+}
+
+.genaro-job__who {
+	align-content: start;
+	display: grid;
+	gap: 3px;
+}
+
+.genaro-job h3 {
+	font-size: 1.4375rem;
+	letter-spacing: -0.01em;
+	line-height: 1.15;
+}
+
+.genaro-job__role {
+	font-weight: 600;
+}
+
+.genaro-job__dates {
+	color: var(--wp--preset--color--soft);
+}
+
+.genaro-job__did {
+	align-content: start;
+	display: grid;
+	gap: 18px;
+}
+
+.genaro-job ul {
+	display: grid;
+	gap: 7px;
+	list-style: square;
+	max-width: 68ch;
+	padding-left: 20px;
+}
+
+.genaro-job li::marker {
+	color: var(--wp--preset--color--primary);
+}
+
+@media (min-width: 900px) {
+
+	.genaro-job {
+		grid-template-columns: 4fr 8fr;
+	}
+}
+
+/* ---------- Stack ---------- */
+
+.genaro-section--joined {
+	padding-top: 0;
+}
+
+.genaro-section.genaro-section > :is(.genaro-core, .genaro-stack) {
+	margin-top: 40px;
+}
+
+.genaro-core {
+	display: grid;
+	gap: 16px;
+}
+
+.genaro-core > .wp-block-group {
+	align-content: start;
+	display: grid;
+	gap: 12px;
+	padding: clamp(24px, 3.4vw, 44px);
+}
+
+.genaro-core p {
+	max-width: 46ch;
+}
+
+.genaro-seen {
+	font-weight: 600;
+}
+
+.genaro-stack {
+	display: grid;
+	gap: 26px 40px;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+@media (min-width: 760px) {
+
+	.genaro-core {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
 /* ---------- Footer: contact ---------- */
 
 .genaro-footer {

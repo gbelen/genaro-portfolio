@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Portfolio Projects
  * Plugin URI:        https://github.com/gbelen/genaro-portfolio
- * Description:       Stores, websites, brands and products shown on the home page. Content lives in a plugin so it survives a theme change.
- * Version:           0.2.0
+ * Description:       Projects and career blocks for the home page. Content lives in a plugin so it survives a theme change.
+ * Version:           0.3.0
  * Requires at least: 6.6
  * Requires PHP:      8.1
  * Author:            Genaro Heredia Belen
@@ -178,11 +178,13 @@ function pfp_register_meta() {
 add_action( 'init', 'pfp_register_meta' );
 
 /**
- * Registers the Projects block from the compiled files (npm run build).
+ * Registers the blocks from the compiled files (npm run build).
  */
-function pfp_register_block() {
-	if ( file_exists( __DIR__ . '/build/projects/block.json' ) ) {
-		register_block_type( __DIR__ . '/build/projects' );
+function pfp_register_blocks() {
+	foreach ( array( 'projects', 'year-bar' ) as $name ) {
+		if ( file_exists( __DIR__ . "/build/$name/block.json" ) ) {
+			register_block_type( __DIR__ . "/build/$name" );
+		}
 	}
 }
-add_action( 'init', 'pfp_register_block' );
+add_action( 'init', 'pfp_register_blocks' );

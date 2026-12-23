@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "genaro/year-bar",
+	"version": "0.1.0",
+	"title": "Year bar",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "A bar from one month to another, on a scale that starts in 2011 and ends today.",
+	"keywords": [ "timeline", "experience", "career" ],
+	"textdomain": "portfolio-projects",
+	"attributes": {
+		"start": {
+			"type": "string",
+			"default": "2011-01"
+		},
+		"end": {
+			"type": "string",
+			"default": ""
+		},
+		"lighterFrom": {
+			"type": "string",
+			"default": ""
+		},
+		"highlight": {
+			"type": "boolean",
+			"default": false
+		},
+		"showYears": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

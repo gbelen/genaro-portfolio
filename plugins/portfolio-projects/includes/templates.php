@@ -245,3 +245,16 @@ function pfp_render_wall( $project ) {
 		. ( $picture ? '<div class="pfp-tile__picture">' . $picture . '</div>' : '' )
 		. '</li>';
 }
+
+/**
+ * A month as a decimal year: "2016-07" is 2016.5. Empty means today.
+ *
+ * @param string $month Month as YYYY-MM.
+ * @return float
+ */
+function pfp_year_number( $month ) {
+	if ( ! preg_match( '/^(\d{4})-(\d{2})$/', $month, $parts ) ) {
+		return (int) wp_date( 'Y' ) + (int) wp_date( 'z' ) / 365;
+	}
+	return (int) $parts[1] + ( (int) $parts[2] - 1 ) / 12;
+}

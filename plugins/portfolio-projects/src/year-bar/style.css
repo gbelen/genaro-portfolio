@@ -1,0 +1,58 @@
+.wp-block-genaro-year-bar {
+	--pfp-line: #d5d8e8;
+
+	font-size: 14px;
+}
+
+.pfp-bar {
+	background:
+		repeating-linear-gradient(90deg, var(--pfp-line) 0 1px, transparent 1px var(--pfp-year));
+	border-right: 1px solid var(--pfp-line);
+	height: 20px;
+	position: relative;
+}
+
+.pfp-bar i {
+	background: var(--wp--preset--color--primary, #2b3a96);
+	inset-block: 0;
+	position: absolute;
+}
+
+.pfp-bar .pfp-bar__light {
+	background: #98a4e2;
+}
+
+.is-current .pfp-bar__main {
+	background: var(--wp--preset--color--accent, #6fc38c);
+}
+
+.pfp-years {
+	display: none;
+	font-weight: 600;
+	height: 26px;
+	position: relative;
+}
+
+.pfp-years span {
+	position: absolute;
+	top: 0;
+}
+
+.pfp-ends {
+	color: var(--wp--preset--color--soft, #50506a);
+	display: flex;
+	font-size: 13px;
+	justify-content: space-between;
+}
+
+/* With room for the years above, the two ends are not needed. */
+@media (min-width: 900px) {
+
+	.pfp-years {
+		display: block;
+	}
+
+	.pfp-ends {
+		display: none;
+	}
+}
